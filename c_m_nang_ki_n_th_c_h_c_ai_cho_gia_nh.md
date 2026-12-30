@@ -7,8 +7,19 @@
 ## CHƯƠNG 1: HIỂU ĐÚNG VỀ AI (KHÔNG CÒN BỠ NGỠ)
 
 ### 1.1. AI là gì?
-* **AI (Trí tuệ nhân tạo)** là những chương trình máy tính được "dạy" cách đọc, nghe, nhìn và suy luận từ một lượng kiến thức khổng lồ trên internet.
-* Hãy tưởng tượng AI giống như **một người trợ lý thông minh ngồi sẵn trong điện thoại/máy tính**: luôn lịch sự, không bao giờ mệt mỏi, đọc rất nhiều sách và sẵn sàng trả lời bạn 24/7.
+* **AI (Trí tuệ nhân tạo)** là tên gọi chung cho các hệ thống máy tính được thiết kế để làm những việc như nhận diện, dự đoán, gợi ý hoặc tạo nội dung.
+* Có thể hình dung ứng dụng AI như **một công cụ hỗ trợ trong điện thoại/máy tính**. Đây chỉ là cách nói cho dễ hình dung: AI không phải con người, không có trách nhiệm thay bạn và câu trả lời có thể sai.
+
+### Mô hình AI tạo câu trả lời như thế nào?
+* Trong lúc huấn luyện, mô hình học các mẫu thường gặp từ dữ liệu mẫu. Mô hình không đọc internet như một người và cũng không lưu sẵn mọi câu trả lời.
+* Khi bạn gửi yêu cầu, mô hình dùng nội dung được cung cấp và những mẫu đã học để tạo một đầu ra có vẻ phù hợp. Một số ứng dụng còn kết nối tìm kiếm hoặc công cụ khác, tùy sản phẩm và phiên bản.
+* Vì mô hình tạo nội dung có vẻ hợp lý chứ không bảo đảm mọi chi tiết đúng, nó có thể nhầm, bịa nguồn hoặc thiếu thông tin.
+
+### Phân biệt AI, mô hình, ứng dụng và nhóm năng lực
+* **AI** là tên gọi chung của lĩnh vực và các hệ thống thông minh nhân tạo.
+* **Mô hình AI** là thành phần học từ dữ liệu mẫu để dự đoán hoặc tạo đầu ra.
+* **Ứng dụng AI** là sản phẩm/dịch vụ bạn mở để làm việc; một ứng dụng có thể dùng một hay nhiều mô hình.
+* **Nhóm năng lực** mô tả loại việc AI hỗ trợ: văn bản, hình ảnh, âm thanh, tìm kiếm, lập trình hoặc tự động hóa. Một ứng dụng có thể thuộc nhiều nhóm.
 
 ### 1.2. AI hiện nay làm được những gì?
 * **Trò chuyện & Giải đáp:** Hỏi gì đáp nấy (công thức nấu ăn, mẹo vặt gia đình, giải thích bài học, kiến thức đời sống).
@@ -20,7 +31,7 @@
 ### 1.3. AI KHÔNG làm được gì? (Rất quan trọng!)
 * **AI không phải lúc nào cũng đúng 100%:** Đôi khi AI bị hiện tượng gọi là **"ảo giác" (Hallucination)** — tức là nó tự bịa ra một thông tin sai sự thật nhưng viết bằng giọng văn rất tự tin, nghe rất thuyết phục.
 * **AI không có cảm xúc hay trách nhiệm thật:** Nó không thể thay thế bác sĩ khám bệnh trực tiếp, không thay thế luật sư hay chuyên gia tài chính.
-* **AI không biết thông tin cá nhân của bạn** (trừ khi chính bạn gửi cho nó).
+* **Không nên mặc định dữ liệu gửi vào ứng dụng AI sẽ riêng tư.** Cách lưu trữ và sử dụng dữ liệu tùy sản phẩm, gói dịch vụ và cài đặt; tránh nhập thông tin nhạy cảm nếu chưa hiểu rõ chính sách của công cụ.
 
 ### 1.4. Từ điển bỏ túi: 5 từ tiếng Anh hay gặp khi dùng AI
 | Từ vựng | Cách hiểu đơn giản |
@@ -50,7 +61,7 @@ Hiện nay người dùng phổ thông chỉ cần biết 1–2 công cụ miễ
 
 ## CHƯƠNG 3: KỸ NĂNG ĐẶT CÂU HỎI (PROMPT) ĐỂ AI TRẢ LỜI HAY NHẤT
 
-Chất lượng câu trả lời của AI phụ thuộc 80% vào cách bạn hỏi. Chỉ cần nhớ **Công thức 4 yếu tố**:
+Yêu cầu rõ ràng thường giúp AI hiểu đúng việc bạn cần, nhưng kết quả còn tùy mô hình, dữ liệu, ngữ cảnh và các công cụ được bật. Hãy dùng **Công thức 4 yếu tố** làm điểm bắt đầu, rồi kiểm tra câu trả lời:
 
 > **[1. Vai trò / Ngữ cảnh] + [2. Nhiệm vụ cụ thể] + [3. Thông tin đầu vào] + [4. Cách trình bày mong muốn]**
 
