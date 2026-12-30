@@ -145,3 +145,19 @@ test("deepfake safety advice relies on independent verification, not visual tell
   assert.doesNotMatch(corpus, /mắt ít chớp|miệng lệch tiếng|ngón tay[^\n.]*méo/i);
   assert.match(corpus, /gọi lại[^\n.]*số|gọi lại[^\n.]*người thân/i);
 });
+
+test("keyboard focus is visible and navigation buttons name their controlled sections", () => {
+  assert.match(html, /:focus-visible\s*\{/);
+  const navButtons = [...html.matchAll(/<button\b[^>]*data-tab="([^"]+)"[^>]*>/g)];
+  assert.ok(navButtons.length > 0);
+  for (const match of navButtons) {
+    assert.match(match[0], new RegExp(`aria-controls="tab-${match[1]}"`));
+  }
+});
+
+test("page status and responsive viewport are exposed accessibly", () => {
+  assert.match(html, /name="viewport" content="width=device-width, initial-scale=1\.0"/);
+  assert.match(html, /id="toast"[^>]*role="status"[^>]*aria-live="polite"/);
+  assert.match(html, /practice-input-[^`]+/);
+  assert.match(html, /label\.htmlFor = `practice-input-/);
+});

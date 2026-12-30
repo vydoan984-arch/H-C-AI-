@@ -65,12 +65,16 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+        :focus-visible {
+            outline: 3px solid #1D64C2 !important;
+            outline-offset: 3px;
+        }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-softblue-200 selection:text-softblue-700 pb-20">
 
     <!-- Thông báo nổi (Toast) khi sao chép thành công -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
         <div class="bg-slate-900 text-white px-6 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-base font-semibold">
             <svg class="w-6 h-6 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
@@ -98,22 +102,22 @@
 
             <!-- Thanh điều hướng 5 bài học + Trang chủ -->
             <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-3" aria-label="Menu bài học">
-                <button data-tab="home" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 bg-softblue-600 text-white shadow-sm">
+                <button data-tab="home" aria-controls="tab-home" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 bg-softblue-600 text-white shadow-sm">
                     <span>🏠</span> Trang chủ
                 </button>
-                <button data-tab="bai1" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-softblue-50 hover:text-softblue-700">
+                <button data-tab="bai1" aria-controls="tab-bai1" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-softblue-50 hover:text-softblue-700">
                     <span>📖</span> Bài 1: Khái niệm
                 </button>
-                <button data-tab="bai2" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-softblue-50 hover:text-softblue-700">
+                <button data-tab="bai2" aria-controls="tab-bai2" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-softblue-50 hover:text-softblue-700">
                     <span>💡</span> Bài 2: Cách hỏi
                 </button>
-                <button data-tab="bai3" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-softblue-50 hover:text-softblue-700">
+                <button data-tab="bai3" aria-controls="tab-bai3" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-softblue-50 hover:text-softblue-700">
                     <span>📋</span> Bài 3: Câu lệnh mẫu
                 </button>
-                <button data-tab="bai4" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-softblue-50 hover:text-softblue-700">
+                <button data-tab="bai4" aria-controls="tab-bai4" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-softblue-50 hover:text-softblue-700">
                     <span>🛡️</span> Bài 4: An toàn
                 </button>
-                <button data-tab="bai5" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-softblue-50 hover:text-softblue-700">
+                <button data-tab="bai5" aria-controls="tab-bai5" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-softblue-50 hover:text-softblue-700">
                     <span>🎯</span> Bài 5: Trắc nghiệm
                 </button>
             </nav>
