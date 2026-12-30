@@ -16,13 +16,14 @@ Tạo một website tiếng Việt giúp người thân mới làm quen với AI
 ### Bao gồm
 
 1. **Hướng dẫn sử dụng ở đầu trang:** chỉ cách bắt đầu, chọn lĩnh vực, mở bài học, thử bài tập, dùng prompt mẫu và xem tiến độ; có lối tắt “Tôi mới bắt đầu” dẫn đến bài đầu tiên.
-2. **Lộ trình theo mục tiêu:** người học chọn văn phòng, học tập hoặc kinh doanh để xem các bài phù hợp. Lộ trình ngắn, cho phép chuyển lĩnh vực hoặc tra cứu tự do bất kỳ lúc nào.
-3. **AI có những nhóm nào:** bản đồ theo năng lực/tác vụ (văn bản, hình ảnh, âm thanh, video, tìm kiếm, lập trình, tự động hóa/agent); nói rõ nhiều công cụ có thể thuộc nhiều nhóm và nhóm/khả năng thay đổi theo thời gian.
-4. **Bài tập tương tác:** luyện biến yêu cầu còn mơ hồ thành yêu cầu rõ hơn, nhận diện phần trả lời cần kiểm tra và thử cách yêu cầu AI sửa. Dùng tình huống, dữ liệu giả lập hoặc nội dung vô hại; không gửi dữ liệu người học đến dịch vụ AI.
-5. **Thẻ giới hạn và kiểm chứng:** mỗi bài nêu một lỗi hoặc giới hạn có thể gặp, dấu hiệu cần chú ý và cách kiểm tra thực tế phù hợp với tác vụ.
-6. **La bàn đánh giá công cụ mới:** checklist ngắn để hỏi công cụ giải quyết việc gì, cần dữ liệu nào, kết quả kiểm tra ra sao, hạn chế/chi phí/truy cập thế nào và có lựa chọn đơn giản hơn không.
-7. **Cẩm nang công cụ và thuật ngữ:** mô tả công cụ theo nhóm, việc phù hợp, hạn chế, chi phí/truy cập nếu đã được xác minh, cùng nguồn và ngày kiểm tra; ưu tiên hướng dẫn cách đánh giá thay vì xếp hạng “tốt nhất”.
-8. **Tự đánh giá nhẹ:** câu hỏi tình huống hoặc checklist cho phép người học tự kiểm tra hiểu biết. Có thể lưu tiến độ trên trình duyệt hiện tại nếu phù hợp với nền tảng sẵn có.
+2. **AI hoạt động thế nào:** giải thích bằng lời dễ hiểu rằng mô hình học các mẫu từ dữ liệu và tạo đầu ra theo đầu vào; nó không suy nghĩ hay hiểu như người. Nêu vì sao câu trả lời có thể nghe hợp lý nhưng sai, và phân biệt AI/mô hình AI/ứng dụng AI bằng ví dụ gần gũi.
+3. **Lộ trình theo mục tiêu:** người học chọn văn phòng, học tập hoặc kinh doanh để xem các bài phù hợp. Lộ trình ngắn, cho phép chuyển lĩnh vực hoặc tra cứu tự do bất kỳ lúc nào.
+4. **AI có những nhóm nào:** bản đồ theo năng lực/tác vụ (văn bản, hình ảnh, âm thanh, video, tìm kiếm, lập trình, tự động hóa/agent); nói rõ nhiều công cụ có thể thuộc nhiều nhóm và nhóm/khả năng thay đổi theo thời gian. Phân biệt nhóm năng lực với tên mô hình/sản phẩm.
+5. **Bài tập tương tác:** luyện biến yêu cầu còn mơ hồ thành yêu cầu rõ hơn, nhận diện phần trả lời cần kiểm tra và thử cách yêu cầu AI sửa. Dùng tình huống, dữ liệu giả lập hoặc nội dung vô hại; không gửi dữ liệu người học đến dịch vụ AI.
+6. **Thẻ giới hạn và kiểm chứng:** mỗi bài nêu một lỗi hoặc giới hạn có thể gặp, dấu hiệu cần chú ý và cách kiểm tra thực tế phù hợp với tác vụ.
+7. **La bàn đánh giá công cụ mới:** checklist ngắn để hỏi công cụ giải quyết việc gì, cần dữ liệu nào, kết quả kiểm tra ra sao, hạn chế/chi phí/truy cập thế nào và có lựa chọn đơn giản hơn không.
+8. **Cẩm nang công cụ và thuật ngữ:** mô tả công cụ theo nhóm, việc phù hợp, hạn chế, chi phí/truy cập nếu đã được xác minh, cùng nguồn và ngày kiểm tra; ưu tiên hướng dẫn cách đánh giá thay vì xếp hạng “tốt nhất”.
+9. **Tự đánh giá nhẹ:** câu hỏi tình huống hoặc checklist cho phép người học tự kiểm tra hiểu biết. Có thể lưu tiến độ trên trình duyệt hiện tại nếu phù hợp với nền tảng sẵn có.
 
 ### Không bao gồm ở phiên bản đầu
 
@@ -51,7 +52,7 @@ Tạo một website tiếng Việt giúp người thân mới làm quen với AI
 
 ## Nền hiện có và định hướng
 
-Thư mục hiện có hai tài liệu liên quan: một cẩm nang Markdown tiếng Việt và một trang HTML đơn có giao diện học theo tab, câu lệnh mẫu, sao chép prompt và quiz. Thiết kế tiếp nối nội dung và giao diện hiện có, tổ chức lại để làm nổi bật lộ trình kết hợp, ba lĩnh vực văn phòng/học tập/kinh doanh, bản đồ các nhóm AI, kiểm chứng kết quả và khả năng cập nhật. Chưa giả định cần framework, backend hoặc cài đặt phụ thuộc mới; kế hoạch triển khai cần xác nhận khả năng và cách chạy của trang HTML hiện tại trước khi sửa.
+Thư mục có một cẩm nang Markdown tiếng Việt và một trang HTML đơn có giao diện học theo tab, câu lệnh mẫu, sao chép prompt, nội dung an toàn/chống deepfake và quiz. Chúng đã có ví dụ gia đình, văn phòng, học tập, bảo mật và bài thực hành ngắn; cần giữ, cập nhật và tổ chức lại thay vì thay bằng nội dung trắng. Phần cần bổ sung rõ nhất là cách AI tạo đầu ra, sự khác nhau giữa mô hình/ứng dụng/nhóm AI, và ví dụ kinh doanh. Một số câu hiện tại dùng khẳng định tuyệt đối hoặc khó kiểm chứng (ví dụ tỷ lệ “80%”, “miễn phí”, “luôn”); nội dung mới cần bỏ tỷ lệ không có căn cứ và kiểm tra các tuyên bố về công cụ. Chưa giả định cần framework, backend hoặc cài đặt phụ thuộc mới.
 
 ## Ràng buộc và tiêu chí hoàn thành
 
@@ -61,6 +62,7 @@ Thư mục hiện có hai tài liệu liên quan: một cẩm nang Markdown ti�
 - Trải nghiệm cơ bản phải dùng được trên màn hình nhỏ và bàn phím; các điều khiển có nhãn rõ.
 - Không thu thập dữ liệu người học trong phiên bản đầu.
 - Hoàn thành khi người mới hiểu cách dùng trang, chọn lĩnh vực theo nhu cầu, làm bài thực hành tương tác, tìm nhóm công cụ phù hợp và sử dụng checklist giới hạn/kiểm chứng khi đánh giá một kết quả hoặc công cụ mới.
+- Kiểm tra thay đổi JavaScript/nội dung bằng `node --test` (test runner có sẵn của Node.js, không thêm thư viện test); rà soát giao diện bằng kiểm tra trình duyệt trên màn hình hẹp/rộng và bàn phím.
 
 ## Quyết định còn để người xây dựng
 

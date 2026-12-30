@@ -146,6 +146,54 @@
                 </div>
             </div>
 
+            <section id="usage-guide" aria-labelledby="usage-guide-title" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-5">
+                    <div>
+                        <p class="text-sm font-bold uppercase tracking-wide text-softblue-700">Cách học trên web</p>
+                        <h3 id="usage-guide-title" class="text-2xl font-extrabold text-slate-900 mt-1">Hướng dẫn sử dụng</h3>
+                        <p class="text-base sm:text-lg text-slate-600 mt-2 max-w-3xl">Chọn việc bạn muốn làm, học một ý ngắn, thử ví dụ rồi tự kiểm tra câu trả lời của AI.</p>
+                    </div>
+                    <button onclick="switchTab('bai1')" class="shrink-0 px-5 py-3 rounded-xl bg-softblue-600 hover:bg-softblue-700 text-white font-bold shadow-sm">Tôi mới bắt đầu</button>
+                </div>
+                <ol class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <li class="rounded-2xl bg-softblue-50 border border-softblue-100 p-4">
+                        <span class="text-sm font-bold text-softblue-700">BƯỚC 1</span>
+                        <p class="font-bold text-slate-900 mt-1">Chọn mục tiêu</p>
+                        <p class="text-sm sm:text-base text-slate-600 mt-1">Mở Văn phòng, Học tập hoặc Kinh doanh bên dưới.</p>
+                    </li>
+                    <li class="rounded-2xl bg-sage-50 border border-sage-100 p-4">
+                        <span class="text-sm font-bold text-sage-600">BƯỚC 2</span>
+                        <p class="font-bold text-slate-900 mt-1">Thử làm cùng bài học</p>
+                        <p class="text-sm sm:text-base text-slate-600 mt-1">Dùng ví dụ hoặc sao chép câu lệnh để thử trong công cụ AI bạn đang dùng.</p>
+                    </li>
+                    <li class="rounded-2xl bg-amberwarm-50 border border-amberwarm-100 p-4">
+                        <span class="text-sm font-bold text-amberwarm-600">BƯỚC 3</span>
+                        <p class="font-bold text-slate-900 mt-1">Kiểm tra trước khi dùng</p>
+                        <p class="text-sm sm:text-base text-slate-600 mt-1">Xem AI có bỏ sót, nhầm lẫn hoặc cần nguồn xác nhận không.</p>
+                    </li>
+                </ol>
+                <div class="mt-6">
+                    <h4 class="text-lg font-bold text-slate-900 mb-3">Lộ trình theo việc bạn cần</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <details data-track="office" class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                            <summary class="cursor-pointer font-bold text-slate-900">💼 Công việc văn phòng</summary>
+                            <p class="text-sm sm:text-base text-slate-600 mt-2">Thử dùng AI để soạn thảo, tóm tắt và sắp xếp việc; nhớ kiểm tra thông tin công ty trước khi chia sẻ.</p>
+                            <a href="#tab-bai3" onclick="switchTab('bai3'); return false" class="inline-flex mt-3 font-bold text-softblue-700 underline">Xem câu lệnh và bài tập</a>
+                        </details>
+                        <details data-track="study" class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                            <summary class="cursor-pointer font-bold text-slate-900">📚 Học tập</summary>
+                            <p class="text-sm sm:text-base text-slate-600 mt-2">Nhờ AI giải thích từng bước, luyện tập và góp ý; tự làm và đối chiếu với tài liệu học.</p>
+                            <a href="#tab-bai2" onclick="switchTab('bai2'); return false" class="inline-flex mt-3 font-bold text-softblue-700 underline">Học cách đặt câu hỏi</a>
+                        </details>
+                        <details data-track="business" class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                            <summary class="cursor-pointer font-bold text-slate-900">📈 Kinh doanh</summary>
+                            <p class="text-sm sm:text-base text-slate-600 mt-2">Dùng AI để lên ý tưởng, viết nội dung và phân tích thông tin không nhạy cảm; xác minh số liệu trước khi quyết định.</p>
+                            <a href="#tab-bai3" onclick="switchTab('bai3'); return false" class="inline-flex mt-3 font-bold text-softblue-700 underline">Xem prompt mẫu</a>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
             <!-- Lộ trình 5 bài học dạng thẻ lớn dễ bấm -->
             <div>
                 <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-5">Lộ trình 5 bài học ngắn gọn (Mỗi bài chỉ 3 phút)</h3>
@@ -513,6 +561,7 @@
         <p class="mt-1">Học chậm rãi, dùng thông minh, luôn kiểm chứng thông tin và giữ an toàn trên mạng.</p>
     </footer>
 
+    <script src="site-content.js"></script>
     <script>
         // ================= DỮ LIỆU KHO CÂU LỆNH MẪU (BÀI 3) =================
         const promptData = [
