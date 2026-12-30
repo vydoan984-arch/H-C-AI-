@@ -1,0 +1,12 @@
+{
+  "name": "hoc-ai-cung-gia-dinh",
+  "private": true,
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local server.mjs",
+    "test": "node --test",
+    "check": "node --check server.mjs && node --check site-content.js && node --test"
+  }
+}

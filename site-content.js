@@ -6,6 +6,18 @@
         root.AiLearningContent = content;
     }
 }(typeof globalThis === "object" ? globalThis : this, function createSiteContent() {
+    const chapters = [
+        { id: "ai-basics", number: 1, title: "AI là gì và hoạt động ra sao?", summary: "Phân biệt AI, mô hình và ứng dụng; hiểu vì sao câu trả lời có thể sai.", tabId: "bai1", targetId: "ai-mechanics" },
+        { id: "ai-types", number: 2, title: "Các loại AI và cách chọn công cụ", summary: "Nhận diện AI văn bản, hình ảnh, âm thanh, tìm kiếm và tự động hóa.", tabId: "bai1", targetId: "ai-groups-title" },
+        { id: "prompting", number: 3, title: "Cách giao việc cho AI", summary: "Nêu bối cảnh, yêu cầu và định dạng để nhận câu trả lời hữu ích hơn.", tabId: "bai2", targetId: "prompt-formula-title" },
+        { id: "office", number: 4, title: "AI trong công việc văn phòng", summary: "Thử soạn email, tóm tắt và sắp xếp việc với dữ liệu giả lập.", tabId: "bai3", targetId: "practice-scenario-office-email" },
+        { id: "study", number: 5, title: "AI để học tập", summary: "Nhờ giải thích và luyện tập, rồi tự trả lời và đối chiếu tài liệu.", tabId: "bai3", targetId: "practice-scenario-study-explanation" },
+        { id: "business", number: 6, title: "AI trong kinh doanh", summary: "Lên bản nháp nội dung và kiểm tra thông tin trước khi công bố.", tabId: "bai3", targetId: "practice-scenario-business-product-copy" },
+        { id: "verification", number: 7, title: "Kiểm chứng kết quả và hiểu giới hạn", summary: "Kiểm tra dữ kiện, nguồn và những phần AI có thể bỏ sót.", tabId: "bai3", targetId: "verification-checklist" },
+        { id: "safety", number: 8, title: "Quyền riêng tư và nội dung giả", summary: "Bảo vệ dữ liệu, xác minh yêu cầu khẩn và nhận diện rủi ro deepfake.", tabId: "bai4", targetId: "tab-bai4" },
+        { id: "checkpoint", number: 9, title: "Tự đánh giá và chọn bước tiếp theo", summary: "Ôn bằng tình huống rồi chọn một việc thật để thử có kiểm tra.", tabId: "bai5", targetId: "tab-bai5" },
+    ];
+
     const learningPaths = {
         office: {
             title: "Công việc văn phòng",
@@ -173,5 +185,5 @@
         },
     ];
 
-    return { learningPaths, getTrackLessons, terms, lessons, practiceScenarios, filterPrompts, aiGroups, toolChecklist, toolExamples };
+    return { chapters, learningPaths, getTrackLessons, terms, lessons, practiceScenarios, filterPrompts, aiGroups, toolChecklist, toolExamples };
 }));

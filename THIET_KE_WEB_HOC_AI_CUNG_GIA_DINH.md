@@ -70,3 +70,11 @@ Thư mục có một cẩm nang Markdown tiếng Việt và một trang HTML đ�
 - Cách biểu diễn tiến độ trên trình duyệt; chỉ thêm nếu hữu ích và không yêu cầu tài khoản.
 - Bộ công cụ ví dụ và nguồn cập nhật ban đầu; xác minh hiện trạng trước khi đưa thông tin có thể thay đổi vào trang.
 - Cách tổ chức HTML/CSS/JS sao cho sửa nội dung đơn giản và giữ được cách mở/chạy hiện có.
+
+## Lộ trình 9 chương đã thống nhất
+
+Trang chủ trình bày một lộ trình gồm chín chương theo thứ tự học dễ tiếp cận: (1) AI là gì và hoạt động khái quát ra sao; (2) các nhóm năng lực và cách nhận diện công cụ; (3) cách giao việc cho AI; (4) ứng dụng trong văn phòng; (5) ứng dụng trong học tập; (6) ứng dụng trong kinh doanh; (7) kiểm chứng đầu ra và hiểu giới hạn; (8) quyền riêng tư, lừa đảo và nội dung giả; (9) tự đánh giá và chọn bước thực hành tiếp theo. Mỗi thẻ chương dẫn trực tiếp đến phần học tương ứng. Các chương văn phòng, học tập và kinh doanh dùng ví dụ gần gũi; bài học vẫn ngắn và có thực hành.
+
+## Gemini API local
+
+Trang `WEB HOC VE AI.html` có thể gửi câu hỏi đến Gemini qua máy chủ Node chạy cục bộ. Máy chủ giữ API key trong biến môi trường hoặc `.env.local` (không commit), chỉ bind vào `127.0.0.1` và không lưu câu hỏi hay câu trả lời. Chưa triển khai backend công khai.

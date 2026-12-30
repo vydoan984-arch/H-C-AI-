@@ -4,7 +4,7 @@ const path = require("node:path");
 const test = require("node:test");
 
 const projectRoot = path.resolve(__dirname, "..");
-const html = fs.readFileSync(path.join(projectRoot, "h_c_ai_c_ng_gia_nh.html"), "utf8");
+const html = fs.readFileSync(path.join(projectRoot, "WEB HOC VE AI.html"), "utf8");
 const guide = fs.readFileSync(path.join(projectRoot, "c_m_nang_ki_n_th_c_h_c_ai_cho_gia_nh.md"), "utf8");
 const contentPath = path.join(projectRoot, "site-content.js");
 const content = fs.existsSync(contentPath) ? require(contentPath) : null;
@@ -67,7 +67,8 @@ test("AI mechanics and glossary data are rendered into the lesson page", () => {
 });
 
 test("outdated absolute claims about prompt quality and personal data are removed", () => {
-  const corpus = `${html}\n${guide}`;
+  const corpus = `${html}
+${guide}`;
   assert.doesNotMatch(corpus, /chất lượng câu trả lời[^\n.]*80%/i);
   assert.doesNotMatch(corpus, /AI không biết thông tin cá nhân của bạn/i);
 });
@@ -148,11 +149,9 @@ test("deepfake safety advice relies on independent verification, not visual tell
 
 test("keyboard focus is visible and navigation buttons name their controlled sections", () => {
   assert.match(html, /:focus-visible\s*\{/);
-  const navButtons = [...html.matchAll(/<button\b[^>]*data-tab="([^"]+)"[^>]*>/g)];
-  assert.ok(navButtons.length > 0);
-  for (const match of navButtons) {
-    assert.match(match[0], new RegExp(`aria-controls="tab-${match[1]}"`));
-  }
+  assert.match(html, /function renderChapterNav\(/);
+  assert.match(html, /button\.setAttribute\('aria-controls', 'tab-' \+ chapter\.tabId\)/);
+  assert.match(html, /button\.addEventListener\('click', \(\) => openChapter\(chapter\.id\)\)/);
 });
 
 test("page status and responsive viewport are exposed accessibly", () => {
@@ -179,4 +178,81 @@ test("copy feedback checks command success and explains the manual fallback", ()
   assert.match(html, /copied = document\.execCommand\('copy'\)/);
   assert.match(html, /Trình duyệt chưa sao chép/);
   assert.match(html, /Ctrl\+C/);
+});
+
+test("nine-chapter curriculum follows the agreed beginner-to-practice sequence", () => {
+  assert.ok(content.chapters, "shared content should define chapters");
+  assert.equal(content.chapters.length, 9);
+  assert.deepEqual(content.chapters.map((chapter) => chapter.id), [
+    "ai-basics", "ai-types", "prompting", "office", "study", "business", "verification", "safety", "checkpoint",
+  ]);
+  for (const chapter of content.chapters) {
+    assert.ok(chapter.title, `${chapter.id} needs a title`);
+    assert.ok(chapter.summary, `${chapter.id} needs a short learning goal`);
+    assert.match(chapter.tabId, /^bai[1-5]$/);
+    assert.ok(chapter.targetId, `${chapter.id} needs a destination`);
+  }
+});
+
+test("homepage exposes nine chapter cards and each chapter points to a real lesson destination", () => {
+  assert.match(html, /id="chapters-container"/);
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
+  const scenarioIds = new Set(content.practiceScenarios.map((scenario) => `practice-scenario-${scenario.id}`));
+  for (const chapter of content.chapters) {
+    assert.ok(ids.has(`tab-${chapter.tabId}`), `missing tab for ${chapter.id}`);
+    assert.ok(ids.has(chapter.targetId) || scenarioIds.has(chapter.targetId), `missing lesson destination for ${chapter.id}`);
+  }
+  assert.match(html, /function openChapter\(/);
+  assert.match(html, /renderChapters\(\);/);
+});
+
+test("chapter destinations remain visible below the sticky header", () => {
+  assert.match(html, /\.chapter-target\s*\{[^}]*scroll-margin-top/);
+  assert.match(html, /card.classList.add\('chapter-target'\)/);
+});
+
+test("chapter nine offers a real next step and no-script readers can reach lesson content", () => {
+  assert.match(html, /id="next-step"/);
+  assert.match(html, /openChapter\('office'\)/);
+  assert.match(html, /<noscript>[\s\S]*?tab-content\.hidden/);
+  assert.match(html, /JavaScript đang tắt[^<]*nội dung bài học phía dưới/);
+});
+
+test("chapter target sections preserve their existing presentation classes", () => {
+  for (const id of ["ai-mechanics", "verification-checklist"]) {
+    const openingTag = html.match(new RegExp(`<[^>]+\\bid="${id}"[^>]*>`))?.[0];
+    assert.ok(openingTag, `${id} should exist`);
+    assert.equal(openingTag.split('class="').length - 1, 1, `${id} should not duplicate class attributes`);
+    assert.ok(openingTag.includes('class="chapter-target '), `${id} needs scroll offset styling`);
+  }
+});
+test("JavaScript-only next-step actions are hidden when scripts are disabled", () => {
+  assert.match(html, /\.requires-js\s*\{[^}]*display:\s*none/);
+  assert.match(html, /class="requires-js/);
+  assert.doesNotMatch(html, /id="chapters-container"[^>]*aria-live=/);
+});
+test("opening a chapter moves keyboard focus to its lesson destination", () => {
+  assert.match(html, /destination\.focus\(\{ preventScroll: true \}\)/);
+  assert.match(html, /card\.tabIndex = -1/);
+  for (const id of ["ai-mechanics", "ai-groups-title", "prompt-formula-title", "verification-checklist", "tab-bai4", "tab-bai5"]) {
+    const openingTag = html.match(new RegExp(`<[^>]+\\bid="${id}"[^>]*>`))?.[0];
+    assert.ok(openingTag?.includes('tabindex="-1"'), `${id} should receive focus after navigation`);
+  }
+});
+
+test("navigation presents all nine chapters directly in the top menu", () => {
+  assert.match(html, /id="chapter-nav-container"/);
+  assert.match(html, /function renderChapterNav\(/);
+  assert.match(html, /renderChapterNav\(\);/);
+  assert.deepEqual(content.chapters.map((chapter) => chapter.id), [
+    "ai-basics", "ai-types", "prompting", "office", "study", "business", "verification", "safety", "checkpoint",
+  ]);
+});
+
+test("Gemini practice form sends prompts to the local API without exposing a key", () => {
+  assert.match(html, /id="gemini-practice"/);
+  assert.match(html, /id="gemini-prompt"/);
+  assert.match(html, /fetch\(['\"]\/api\/chat/);
+  assert.match(html, /gemini-status/);
+  assert.doesNotMatch(html, /AIza[0-9A-Za-z_-]{20,}/);
 });
