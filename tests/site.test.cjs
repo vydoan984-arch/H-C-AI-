@@ -161,3 +161,22 @@ test("page status and responsive viewport are exposed accessibly", () => {
   assert.match(html, /practice-input-[^`]+/);
   assert.match(html, /label\.htmlFor = `practice-input-/);
 });
+
+test("lesson and prompt examples have readable HTML fallbacks without JavaScript", () => {
+  assert.match(html, /id="ai-mechanics-steps"[^>]*>\s*<li/);
+  assert.match(html, /id="ai-terms-container"[^>]*>[\s\S]*?Mô hình AI/);
+  assert.match(html, /id="ai-groups-container"[^>]*>[\s\S]*?Văn bản/);
+  assert.match(html, /id="prompts-container"[^>]*>[\s\S]*?Prompt mẫu/);
+  assert.match(html, /id="practice-container"[^>]*>[\s\S]*?Prompt gợi ý/);
+  assert.match(html, /id="tool-compass-container"[^>]*>[\s\S]*?type="checkbox"/);
+  assert.match(html, /id="tool-examples-container"[^>]*>[\s\S]*?ChatGPT/);
+  assert.match(html, /id="quiz-container"[^>]*>[\s\S]*?Kiểm tra lại thông tin/);
+  assert.match(html, /steps\.replaceChildren\(\)/);
+  assert.match(html, /terms\.replaceChildren\(\)/);
+});
+
+test("copy feedback checks command success and explains the manual fallback", () => {
+  assert.match(html, /copied = document\.execCommand\('copy'\)/);
+  assert.match(html, /Trình duyệt chưa sao chép/);
+  assert.match(html, /Ctrl\+C/);
+});
