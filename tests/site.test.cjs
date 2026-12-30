@@ -256,3 +256,12 @@ test("Gemini practice form sends prompts to the local API without exposing a key
   assert.match(html, /gemini-status/);
   assert.doesNotMatch(html, /AIza[0-9A-Za-z_-]{20,}/);
 });
+
+test("GitHub Pages workflow publishes the static homepage and shared content", () => {
+  const index = fs.readFileSync(path.join(projectRoot, "index.html"), "utf8");
+  const workflow = fs.readFileSync(path.join(projectRoot, ".github", "workflows", "pages.yml"), "utf8");
+  assert.match(index, /id="chapter-nav-container"/);
+  assert.match(workflow, /cp index\.html _site\/index\.html/);
+  assert.match(workflow, /cp site-content\.js _site\/site-content\.js/);
+  assert.match(workflow, /actions\/deploy-pages@v4/);
+});

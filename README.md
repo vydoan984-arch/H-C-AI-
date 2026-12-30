@@ -17,7 +17,7 @@ Yêu cầu Node.js 22.9 trở lên.
 
 5. Mở http://127.0.0.1:4173.
 
-Khóa chỉ được gửi từ máy chủ local tới Gemini, không nhúng trong trang. Không nhập dữ liệu nhạy cảm vào phần thực hành. Máy chủ local chỉ lắng nghe trên máy bạn; GitHub lưu mã nguồn, chưa chạy API công khai.
+GitHub Pages phục vụ bản tĩnh của bài học. Phần Gemini cần máy chủ Node local theo hướng dẫn bên trên vì Pages không chạy endpoint API. Khóa chỉ được gửi từ máy chủ local tới Gemini, không nhúng trong trang. Không nhập dữ liệu nhạy cảm vào phần thực hành. Máy chủ local chỉ lắng nghe trên máy bạn; GitHub lưu mã nguồn, chưa chạy API công khai.
 
 ## Kiểm tra
 

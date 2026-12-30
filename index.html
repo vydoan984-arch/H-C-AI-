@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học AI Cùng Gia Đình - Dễ Hiểu & Thực Tế</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phông chữ tiếng Việt rõ ràng, thân thiện -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        warmwhite: '#FFFFFF',
+                        softblue: {
+                            50: '#F0F7FF',
+                            100: '#E0EFFF',
+                            200: '#BAE0FF',
+                            500: '#2B7DE9',
+                            600: '#1D64C2',
+                            700: '#154B94',
+                        },
+                        sage: {
+                            50: '#F2F9F5',
+                            100: '#E0F2E9',
+                            600: '#2E7D5B',
+                        },
+                        amberwarm: {
+                            50: '#FFF8EB',
+                            100: '#FEEBC8',
+                            600: '#B76E00',
+                        },
+                        softred: {
+                            50: '#FEF2F2',
+                            100: '#FEE2E2',
+                            600: '#DC2626',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FAF8F5;
+            color: #1E293B;
+        }
+        /* Thanh cuộn ngang mượt mà cho menu trên điện thoại */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        :focus-visible {
+            outline: 3px solid #1D64C2 !important;
+            outline-offset: 3px;
+        }
+        .chapter-target { scroll-margin-top: 10rem; }
+    </style>
+    <noscript><style>.tab-content.hidden { display: block !important; } .requires-js { display: none !important; }</style></noscript>
+</head>
+<body class="font-sans antialiased selection:bg-softblue-200 selection:text-softblue-700 pb-20">
+
+    <!-- Thông báo nổi (Toast) khi sao chép thành công -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
+        <div class="bg-slate-900 text-white px-6 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-base font-semibold">
+            <svg class="w-6 h-6 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toast-message">Đã sao chép câu lệnh!</span>
+        </div>
+    </div>
+
+    <!-- Header & Thanh điều hướng cố định -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between py-3.5">
+                <button onclick="switchTab('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-softblue-500 to-softblue-700 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">Học AI Cùng Gia Đình</h1>
+                        <p class="text-xs sm:text-sm text-slate-500 font-medium">Dễ hiểu • Gần gũi • An toàn</p>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Điều hướng trực tiếp tới đủ 9 chương -->
+            <nav class="pb-3" aria-label="Menu 9 chương học">
+                <div id="chapter-nav-container" class="flex gap-2 overflow-x-auto no-scrollbar" aria-label="Chọn chương"></div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8">
+
+        <!-- ================= TRANG CHỦ ================= -->
+        <section id="tab-home" class="tab-content space-y-8">
+            <div class="bg-gradient-to-br from-softblue-50 via-white to-softblue-100/60 border border-softblue-200/60 rounded-3xl p-6 sm:p-10 shadow-sm">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-softblue-700 text-sm font-bold shadow-sm border border-softblue-100 mb-5">
+                    <span>👋</span> Chào mừng cả nhà đến với lớp học nhỏ!
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-snug mb-4">
+                    AI là một <span class="text-softblue-600">công cụ hỗ trợ</span> nhiều việc trong nhà, ở trường và nơi làm việc.
+                </h2>
+                <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-3xl mb-8">
+                    Không cần giỏi máy tính hay biết tiếng Anh để bắt đầu. AI có thể giúp soạn tin nhắn, giải thích bài học, tóm tắt tài liệu hoặc lên ý tưởng — nhưng câu trả lời vẫn cần được xem lại.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="switchTab('bai1')" class="px-7 py-4 rounded-2xl bg-softblue-600 hover:bg-softblue-700 text-white text-lg font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+                        Bắt đầu học từ Bài 1
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </button>
+                    <button onclick="switchTab('bai3')" class="px-7 py-4 rounded-2xl bg-white hover:bg-softblue-50 text-softblue-700 border-2 border-softblue-200 text-lg font-bold transition-all">
+                        Xem kho câu lệnh mẫu
+                    </button>
+                </div>
+            </div>
+
+            <section id="usage-guide" aria-labelledby="usage-guide-title" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-5">
+                    <div>
+                        <p class="text-sm font-bold uppercase tracking-wide text-softblue-700">Cách học trên web</p>
+                        <h3 id="usage-guide-title" class="text-2xl font-extrabold text-slate-900 mt-1">Hướng dẫn sử dụng</h3>
+                        <p class="text-base sm:text-lg text-slate-600 mt-2 max-w-3xl">Chọn việc bạn muốn làm, học một ý ngắn, thử ví dụ rồi tự kiểm tra câu trả lời của AI.</p>
+                    </div>
+                    <button onclick="switchTab('bai1')" class="shrink-0 px-5 py-3 rounded-xl bg-softblue-600 hover:bg-softblue-700 text-white font-bold shadow-sm">Tôi mới bắt đầu</button>
+                </div>
+                <ol class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <li class="rounded-2xl bg-softblue-50 border border-softblue-100 p-4">
+                        <span class="text-sm font-bold text-softblue-700">BƯỚC 1</span>
+                        <p class="font-bold text-slate-900 mt-1">Chọn mục tiêu</p>
+                        <p class="text-sm sm:text-base text-slate-600 mt-1">Mở Văn phòng, Học tập hoặc Kinh doanh bên dưới.</p>
+                    </li>
+                    <li class="rounded-2xl bg-sage-50 border border-sage-100 p-4">
+                        <span class="text-sm font-bold text-sage-600">BƯỚC 2</span>
+                        <p class="font-bold text-slate-900 mt-1">Thử làm cùng bài học</p>
+                        <p class="text-sm sm:text-base text-slate-600 mt-1">Dùng ví dụ hoặc sao chép câu lệnh để thử trong công cụ AI bạn đang dùng.</p>
+                    </li>
+                    <li class="rounded-2xl bg-amberwarm-50 border border-amberwarm-100 p-4">
+                        <span class="text-sm font-bold text-amberwarm-600">BƯỚC 3</span>
+                        <p class="font-bold text-slate-900 mt-1">Kiểm tra trước khi dùng</p>
+                        <p class="text-sm sm:text-base text-slate-600 mt-1">Xem AI có bỏ sót, nhầm lẫn hoặc cần nguồn xác nhận không.</p>
+                    </li>
+                </ol>
+                <div class="mt-6">
+                    <h4 class="text-lg font-bold text-slate-900 mb-3">Lộ trình theo việc bạn cần</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <details data-track="office" class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                            <summary class="cursor-pointer font-bold text-slate-900">💼 Công việc văn phòng</summary>
+                            <p class="text-sm sm:text-base text-slate-600 mt-2">Thử dùng AI để soạn thảo, tóm tắt và sắp xếp việc; nhớ kiểm tra thông tin công ty trước khi chia sẻ.</p>
+                            <a href="#tab-bai3" onclick="switchTab('bai3'); return false" class="inline-flex mt-3 font-bold text-softblue-700 underline">Xem câu lệnh và bài tập</a>
+                        </details>
+                        <details data-track="study" class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                            <summary class="cursor-pointer font-bold text-slate-900">📚 Học tập</summary>
+                            <p class="text-sm sm:text-base text-slate-600 mt-2">Nhờ AI giải thích từng bước, luyện tập và góp ý; tự làm và đối chiếu với tài liệu học.</p>
+                            <a href="#tab-bai2" onclick="switchTab('bai2'); return false" class="inline-flex mt-3 font-bold text-softblue-700 underline">Học cách đặt câu hỏi</a>
+                        </details>
+                        <details data-track="business" class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                            <summary class="cursor-pointer font-bold text-slate-900">📈 Kinh doanh</summary>
+                            <p class="text-sm sm:text-base text-slate-600 mt-2">Dùng AI để lên ý tưởng, viết nội dung và phân tích thông tin không nhạy cảm; xác minh số liệu trước khi quyết định.</p>
+                            <a href="#tab-bai3" onclick="switchTab('bai3'); return false" class="inline-flex mt-3 font-bold text-softblue-700 underline">Xem prompt mẫu</a>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="chapters-title" class="space-y-4">
+                <div>
+                    <p class="text-sm font-bold uppercase tracking-wide text-softblue-700">Lộ trình học</p>
+                    <h3 id="chapters-title" class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">9 chương từ làm quen đến thực hành</h3>
+                    <p class="text-slate-600 mt-2">Bạn có thể học lần lượt hoặc chọn chương gần với việc mình cần làm hôm nay.</p>
+                </div>
+                <div id="chapters-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <noscript>
+                        <ol class="col-span-full grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-700">
+                            <li>1. AI là gì và hoạt động ra sao?</li><li>2. Các loại AI và cách chọn công cụ</li><li>3. Cách giao việc cho AI</li>
+                            <li>4. AI trong công việc văn phòng</li><li>5. AI để học tập</li><li>6. AI trong kinh doanh</li>
+                            <li>7. Kiểm chứng kết quả và hiểu giới hạn</li><li>8. Quyền riêng tư và nội dung giả</li><li>9. Tự đánh giá và chọn bước tiếp theo</li>
+                        </ol>
+                        <p class="col-span-full text-sm text-slate-600">JavaScript đang tắt nên chưa mở được từng chương; nội dung bài học phía dưới đang hiển thị để đọc.</p>
+                    </noscript>
+                </div>
+            </section>
+        </section>
+        <!-- ================= BÀI 1: KHÁI NIỆM & THUẬT NGỮ ================= -->
+        <section id="tab-bai1" class="tab-content hidden space-y-8">
+            <div class="border-b border-slate-200 pb-5">
+                <span class="text-softblue-600 font-bold text-base uppercase tracking-wide">Bài học số 1</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Khái niệm & Thuật ngữ dễ hiểu</h2>
+                <p class="text-lg text-slate-600 mt-2">Hiểu AI tạo câu trả lời ra sao và phân biệt AI, mô hình, ứng dụng với nhóm việc AI có thể làm.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Thẻ 1: AI -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl bg-softblue-50 w-12 h-12 rounded-2xl flex items-center justify-center">🤖</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900">AI (Trí tuệ nhân tạo)</h3>
+                            <p class="text-sm font-semibold text-softblue-600">Nhóm công nghệ máy tính</p>
+                        </div>
+                    </div>
+                    <p class="text-lg text-slate-700 leading-relaxed mb-4">
+                        AI là tên gọi chung cho các hệ thống máy tính có thể nhận diện, dự đoán, gợi ý hoặc tạo nội dung. Mỗi hệ thống có khả năng và giới hạn khác nhau.
+                    </p>
+                    <div class="bg-softblue-50 rounded-2xl p-4 text-base text-slate-800">
+                        <strong class="text-softblue-700">Ví dụ đời thường:</strong> Bạn có thể hỏi công cụ AI về một cái cây lạ. Câu trả lời là gợi ý, nên đối chiếu trước khi dùng cho việc quan trọng.
+                    </div>
+                </div>
+
+                <!-- Thẻ 2: Prompt -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl bg-amberwarm-50 w-12 h-12 rounded-2xl flex items-center justify-center">💬</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900">Prompt (Câu lệnh)</h3>
+                            <p class="text-sm font-semibold text-amberwarm-600">Lời bạn nhờ vả AI</p>
+                        </div>
+                    </div>
+                    <p class="text-lg text-slate-700 leading-relaxed mb-4">
+                        Nghe tiếng Anh có vẻ khó, nhưng thực ra <strong>Prompt</strong> chỉ là <strong>câu hỏi hoặc yêu cầu</strong> mà bạn gõ (hoặc bấm micro nói) cho AI nghe thôi.
+                    </p>
+                    <div class="bg-amberwarm-50 rounded-2xl p-4 text-base text-slate-800">
+                        <strong class="text-amberwarm-600">Ví dụ đời thường:</strong> Giống như khi bạn dặn người nhà: <em>"Chiều nay đi chợ mua giúp mẹ nửa ký thịt băm với bó rau ngót nhé."</em> — Nêu rõ mục tiêu và hoàn cảnh thường giúp câu trả lời sát nhu cầu hơn.
+                    </div>
+                </div>
+
+                <!-- Thẻ 3: Chatbot -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl bg-sage-50 w-12 h-12 rounded-2xl flex items-center justify-center">📱</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900">Chatbot</h3>
+                            <p class="text-sm font-semibold text-sage-600">Ô nhắn tin để trò chuyện với AI</p>
+                        </div>
+                    </div>
+                    <p class="text-lg text-slate-700 leading-relaxed mb-4">
+                        Là ứng dụng hoặc trang web để bạn trao đổi với AI. Một số ứng dụng có thể kết hợp trò chuyện với tìm kiếm, giọng nói hoặc phân tích hình ảnh.
+                    </p>
+                    <div class="bg-sage-50 rounded-2xl p-4 text-base text-slate-800">
+                        <strong class="text-sage-600">Mẹo cho người lớn tuổi:</strong> Không muốn gõ chữ nhỏ? Hãy bấm vào hình <strong>chiếc Micro 🎙️</strong> rồi nói chuyện bình thường bằng tiếng Việt!
+                    </div>
+                </div>
+
+                <!-- Thẻ 4: Deepfake -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl bg-softred-50 w-12 h-12 rounded-2xl flex items-center justify-center">🎭</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900">Deepfake (Giả mặt/giọng)</h3>
+                            <p class="text-sm font-semibold text-softred-600">Thủ đoạn cần cảnh giác</p>
+                        </div>
+                    </div>
+                    <p class="text-lg text-slate-700 leading-relaxed mb-4">
+                        Là công nghệ dùng AI để <strong>làm giả khuôn mặt hoặc giọng nói của người thật</strong> trong ảnh, video hoặc cuộc gọi nhằm đánh lừa người xem.
+                    </p>
+                    <div class="bg-softred-50 rounded-2xl p-4 text-base text-slate-800">
+                        <strong class="text-softred-600">Cảnh báo:</strong> Kẻ xấu có thể lấy 1 tấm ảnh trên Facebook để giả làm con cháu gọi điện mượn tiền gấp. Chúng ta sẽ học cách phòng tránh ở Bài 4.
+                    </div>
+                </div>
+            </div>
+
+            <section id="ai-mechanics" tabindex="-1" aria-labelledby="ai-mechanics-title" class="chapter-target bg-white rounded-3xl p-6 sm:p-8 border border-softblue-200 shadow-sm">
+                <span class="text-sm font-bold uppercase tracking-wide text-softblue-700">Hiểu cách AI làm việc</span>
+                <h3 id="ai-mechanics-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">AI tạo câu trả lời như thế nào?</h3>
+                <ol id="ai-mechanics-steps" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+                    <li class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-slate-700">Khi huấn luyện, mô hình học các mẫu từ dữ liệu ví dụ; nó không đọc như người và không lưu sẵn mọi câu trả lời.</li>
+                    <li class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-slate-700">Khi nhận yêu cầu, mô hình dùng yêu cầu đó cùng mẫu đã học để tạo nội dung có vẻ phù hợp.</li>
+                    <li class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-slate-700">Ứng dụng có thể kết nối tìm kiếm hoặc công cụ khác; khả năng thay đổi theo sản phẩm và phiên bản.</li>
+                </ol>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+                    <p id="ai-mechanics-why-wrong" class="rounded-2xl bg-amberwarm-50 border border-amberwarm-100 p-4 text-slate-800">Vì sao AI có thể sai? Nó có thể nhầm, bịa nguồn hoặc thiếu thông tin dù câu trả lời nghe hợp lý.</p>
+                    <p id="ai-mechanics-not-human" class="rounded-2xl bg-softblue-50 border border-softblue-100 p-4 text-slate-800">Điều cần nhớ: mô hình không suy nghĩ hay hiểu như người; phép so sánh với trợ lý chỉ giúp hình dung cách dùng.</p>
+                </div>
+            </section>
+
+            <section aria-labelledby="ai-terms-title" class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200">
+                <h3 id="ai-terms-title" class="text-2xl font-extrabold text-slate-900">AI, mô hình, ứng dụng và năng lực khác nhau ra sao?</h3>
+                <p class="text-slate-600 mt-2">Tên ứng dụng không phải tên một loại AI duy nhất. Một sản phẩm có thể dùng nhiều mô hình và hỗ trợ nhiều việc.</p>
+                <div id="ai-terms-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+                    <article class="bg-white rounded-2xl border border-slate-200 p-4"><h4 class="font-bold text-slate-900 text-lg">AI</h4><p class="text-slate-700 mt-2">Tên gọi chung cho hệ thống nhận diện, dự đoán, gợi ý hoặc tạo nội dung.</p></article>
+                    <article class="bg-white rounded-2xl border border-slate-200 p-4"><h4 class="font-bold text-slate-900 text-lg">Mô hình AI</h4><p class="text-slate-700 mt-2">Thành phần học mẫu từ dữ liệu để đưa ra dự đoán hoặc tạo đầu ra.</p></article>
+                    <article class="bg-white rounded-2xl border border-slate-200 p-4"><h4 class="font-bold text-slate-900 text-lg">Ứng dụng AI</h4><p class="text-slate-700 mt-2">Sản phẩm bạn mở để làm việc; có thể dùng nhiều mô hình và tính năng.</p></article>
+                    <article class="bg-white rounded-2xl border border-slate-200 p-4"><h4 class="font-bold text-slate-900 text-lg">Nhóm năng lực</h4><p class="text-slate-700 mt-2">Việc AI hỗ trợ như văn bản, hình ảnh, âm thanh, tìm kiếm hoặc tự động hóa.</p></article>
+                </div>
+            </section>
+
+            <section aria-labelledby="ai-groups-title" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <h3 id="ai-groups-title" tabindex="-1" class="chapter-target text-2xl font-extrabold text-slate-900">Các nhóm AI theo việc chúng hỗ trợ</h3>
+                <p class="text-slate-600 mt-2">Một ứng dụng có thể kết hợp nhiều nhóm. Hãy bắt đầu từ việc bạn muốn làm, không cần học tên mọi công cụ.</p>
+                <div id="ai-groups-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+                    <article><h4 class="font-bold">Văn bản và ngôn ngữ</h4><p>Soạn thảo, tóm tắt, dịch; cần đối chiếu dữ kiện với nguồn gốc.</p></article>
+                    <article><h4 class="font-bold">Hình ảnh</h4><p>Mô tả, tìm vật thể, tạo ảnh; có thể đọc hoặc nhận diện sai.</p></article>
+                    <article><h4 class="font-bold">Âm thanh và giọng nói</h4><p>Chép lời, dịch, tạo giọng; tiếng ồn và giọng giả gây rủi ro.</p></article>
+                    <article><h4 class="font-bold">Video</h4><p>Tóm tắt hoặc tạo video; tóm tắt có thể bỏ bối cảnh.</p></article>
+                    <article><h4 class="font-bold">Tìm kiếm</h4><p>Tìm và tóm tắt nguồn; hãy mở nguồn gốc để kiểm tra.</p></article>
+                    <article><h4 class="font-bold">Lập trình</h4><p>Giải thích hoặc viết mã; cần đọc hiểu và thử an toàn.</p></article>
+                    <article><h4 class="font-bold">Tự động hóa và agent</h4><p>Làm nhiều bước; giới hạn quyền và xem lại trước khi xác nhận.</p></article>
+                </div>
+            </section>
+
+            <!-- Nút chuyển bài -->
+            <div class="flex justify-end pt-4">
+                <button onclick="switchTab('bai2')" class="px-7 py-4 rounded-2xl bg-softblue-600 hover:bg-softblue-700 text-white text-lg font-bold shadow-md transition-all flex items-center gap-2">
+                    Tiếp theo: Bài 2 - Cách đặt câu hỏi
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= BÀI 2: CÔNG THỨC ĐẶT CÂU HỎI ================= -->
+        <section id="tab-bai2" class="tab-content hidden space-y-8">
+            <div class="border-b border-slate-200 pb-5">
+                <span class="text-amberwarm-600 font-bold text-base uppercase tracking-wide">Bài học số 2</span>
+                <h2 id="prompt-formula-title" tabindex="-1" class="chapter-target text-3xl font-extrabold text-slate-900 mt-1">Công thức đặt câu hỏi (3 bước)</h2>
+                <p class="text-lg text-slate-600 mt-2">Muốn AI trả lời hay và đúng ý, bạn chỉ cần nhớ công thức cực dễ sau:</p>
+            </div>
+
+            <!-- 3 Bước trực quan -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white p-6 rounded-3xl border-2 border-softblue-200 shadow-sm text-center">
+                    <div class="w-12 h-12 rounded-full bg-softblue-600 text-white font-extrabold text-xl flex items-center justify-center mx-auto mb-4">1</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Vai trò / Ngữ cảnh</h3>
+                    <p class="text-base text-slate-600">Nói cho AI biết bạn là ai hoặc bạn đang cần dùng vào việc gì.</p>
+                    <p class="mt-3 text-sm font-semibold text-softblue-700 bg-softblue-50 py-2 px-3 rounded-xl">"Tôi nấu cơm cho 4 người..."</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border-2 border-amberwarm-100 shadow-sm text-center">
+                    <div class="w-12 h-12 rounded-full bg-amberwarm-600 text-white font-extrabold text-xl flex items-center justify-center mx-auto mb-4">2</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Yêu cầu cụ thể</h3>
+                    <p class="text-base text-slate-600">Nêu rõ việc bạn muốn AI làm và những thông tin bạn đang có.</p>
+                    <p class="mt-3 text-sm font-semibold text-amberwarm-600 bg-amberwarm-50 py-2 px-3 rounded-xl">"...chỉ tôi nấu canh chua cá lóc"</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border-2 border-sage-100 shadow-sm text-center">
+                    <div class="w-12 h-12 rounded-full bg-sage-600 text-white font-extrabold text-xl flex items-center justify-center mx-auto mb-4">3</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Định dạng mong muốn</h3>
+                    <p class="text-base text-slate-600">Dặn AI viết ngắn gọn, gạch đầu dòng hay chia từng bước cho dễ đọc.</p>
+                    <p class="mt-3 text-sm font-semibold text-sage-600 bg-sage-50 py-2 px-3 rounded-xl">"...chia thành từng bước ngắn gọn"</p>
+                </div>
+            </div>
+
+            <!-- Bảng so sánh Câu hỏi chưa rõ vs Câu hỏi hay -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-6 bg-slate-50 border-b border-slate-200">
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Bảng so sánh: Hỏi chung chung vs Hỏi thông minh</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100/70 text-slate-700 text-base">
+                                <th class="p-5 font-bold w-1/4">Chủ đề</th>
+                                <th class="p-5 font-bold w-1/3 text-softred-600">❌ Câu hỏi chưa rõ</th>
+                                <th class="p-5 font-bold text-sage-600">✅ Câu hỏi hay (Theo 3 bước)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-base sm:text-lg">
+                            <tr class="hover:bg-slate-50/60">
+                                <td class="p-5 font-bold text-slate-900">🍲 Nấu ăn</td>
+                                <td class="p-5 text-slate-600">"Chỉ tôi nấu canh chua."</td>
+                                <td class="p-5 text-slate-800 bg-sage-50/30 font-medium">"Tôi nấu bữa trưa cho 4 người, đang có cá lóc, cà chua và thơm. Hãy chỉ tôi cách nấu canh chua theo từng bước ngắn gọn, dễ làm."</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/60">
+                                <td class="p-5 font-bold text-slate-900">💌 Tin nhắn</td>
+                                <td class="p-5 text-slate-600">"Viết tin nhắn xin nghỉ."</td>
+                                <td class="p-5 text-slate-800 bg-sage-50/30 font-medium">"Tôi bị cảm sốt nên cần xin sếp nghỉ làm ngày mai. Hãy viết giúp tôi 1 tin nhắn Zalo ngắn gọn, lịch sự và chân thành."</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/60">
+                                <td class="p-5 font-bold text-slate-900">📚 Học tập</td>
+                                <td class="p-5 text-slate-600">"Giải thích quang hợp."</td>
+                                <td class="p-5 text-slate-800 bg-sage-50/30 font-medium">"Hãy giải thích quá trình quang hợp của cây xanh như thể tôi là học sinh lớp 6 mới học, kèm 1 ví dụ vui dễ nhớ."</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-between gap-4 pt-4">
+                <button onclick="switchTab('bai1')" class="px-6 py-3.5 rounded-2xl bg-white border border-slate-300 text-slate-700 text-lg font-bold hover:bg-slate-50 transition-all">← Quay lại Bài 1</button>
+                <button onclick="switchTab('bai3')" class="px-7 py-4 rounded-2xl bg-softblue-600 hover:bg-softblue-700 text-white text-lg font-bold shadow-md transition-all flex items-center gap-2">
+                    Tiếp theo: Bài 3 - Kho câu lệnh mẫu
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= BÀI 3: KHO CÂU LỆNH MẪU ================= -->
+        <section id="tab-bai3" class="tab-content hidden space-y-8">
+            <div class="border-b border-slate-200 pb-5">
+                <span class="text-sage-600 font-bold text-base uppercase tracking-wide">Bài học số 3</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Kho câu lệnh mẫu (Copy dùng ngay)</h2>
+                <p class="text-lg text-slate-600 mt-2">Bấm nút <strong>"Sao chép"</strong> bên dưới bất kỳ câu nào, rồi dán vào <strong>Google Gemini</strong> hoặc <strong>ChatGPT</strong> để thử ngay nhé!</p>
+            </div>
+
+            <!-- Bộ lọc 3 nhóm câu lệnh -->
+            <div class="flex flex-wrap gap-3">
+                <button onclick="filterPrompts('all', this)" class="prompt-filter px-5 py-2.5 rounded-full text-base font-bold bg-slate-900 text-white transition-all">Tất cả</button>
+                <button onclick="filterPrompts('doisong', this)" class="prompt-filter px-5 py-2.5 rounded-full text-base font-bold bg-white border border-slate-300 text-slate-700 hover:bg-softblue-50 transition-all">🍲 Đời sống & Nấu ăn</button>
+                <button onclick="filterPrompts('giadinh', this)" class="prompt-filter px-5 py-2.5 rounded-full text-base font-bold bg-white border border-slate-300 text-slate-700 hover:bg-softblue-50 transition-all">👨‍👩‍👧‍👦 Gia đình & Tin nhắn</button>
+                <button onclick="filterPrompts('hoctap', this)" class="prompt-filter px-5 py-2.5 rounded-full text-base font-bold bg-white border border-slate-300 text-slate-700 hover:bg-softblue-50 transition-all">📚 Học tập & Làm việc</button>
+            </div>
+
+            <!-- Danh sách câu lệnh mẫu (Render bằng JS để dễ quản lý & copy) -->
+            <div id="prompts-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <article class="bg-white rounded-2xl border border-slate-200 p-5 select-all"><h3 class="font-bold text-slate-900">Prompt mẫu · Văn phòng</h3><p class="mt-2">Tôi cần xin nghỉ một ngày vào ngày mai. Hãy viết email ngắn gọn, lịch sự; dùng chỗ trống cho tên người nhận và không thêm lý do tôi chưa cung cấp.</p></article>
+                <article class="bg-white rounded-2xl border border-slate-200 p-5 select-all"><h3 class="font-bold text-slate-900">Prompt mẫu · Học tập</h3><p class="mt-2">Giải thích quang hợp cho học sinh lớp 6 bằng ba bước và một ví dụ. Đừng làm bài thay tôi; cuối cùng hỏi một câu để tôi tự kiểm tra.</p></article>
+                <article class="bg-white rounded-2xl border border-slate-200 p-5 select-all"><h3 class="font-bold text-slate-900">Prompt mẫu · Kinh doanh</h3><p class="mt-2">Viết bản nháp giới thiệu trà sen cho khách địa phương, dưới 80 từ. Chỉ dùng thông tin tôi cung cấp và đánh dấu chỗ cần bổ sung giá hoặc chứng nhận.</p></article>
+                <p class="text-sm text-slate-600 md:col-span-2">Có thể bôi đen và sao chép prompt thủ công nếu nút sao chép không hoạt động.</p>
+            </div>
+
+            <section aria-labelledby="practice-title" class="bg-softblue-50 border border-softblue-100 rounded-3xl p-6 sm:p-8">
+                <span class="text-sm font-bold uppercase tracking-wide text-softblue-700">Thử làm ngay</span>
+                <h3 id="practice-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Luyện dùng AI trong việc thật</h3>
+                <p class="text-slate-700 mt-2">Viết thử yêu cầu của bạn, rồi mở gợi ý để so sánh. Nội dung bạn nhập chỉ nằm trên trang này, không được gửi đi.</p>
+                <div id="practice-container" class="grid grid-cols-1 gap-4 mt-5">
+                    <details class="rounded-xl bg-white border border-slate-200 p-4"><summary class="cursor-pointer font-bold">Luyện viết yêu cầu rõ hơn</summary><p class="mt-2">Thêm mục tiêu, hoàn cảnh và cách bạn muốn nhận kết quả; sau đó so sánh với prompt mẫu phía trên.</p><p class="mt-2">Hãy kiểm tra các chi tiết thực tế trước khi dùng câu trả lời.</p></details>
+                </div>
+            </section>
+
+            <section aria-labelledby="tool-compass-title" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <h3 id="tool-compass-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900">La bàn đánh giá một công cụ AI mới</h3>
+                <p class="text-slate-600 mt-2">Trả lời các câu hỏi này trước khi dùng công cụ cho việc thật. Tích vào đây chỉ để tự nhắc; trạng thái không được lưu.</p>
+                <div id="tool-compass-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-5">
+                    <label><input type="checkbox"> Công cụ này giúp hoàn thành việc cụ thể nào?</label>
+                    <label><input type="checkbox"> Nó cần dữ liệu gì, và mình có quyền chia sẻ không?</label>
+                    <label><input type="checkbox"> Mình sẽ kiểm tra kết quả bằng nguồn nào?</label>
+                    <label><input type="checkbox"> Giới hạn, điều kiện và chi phí hiện tại là gì?</label>
+                    <label><input type="checkbox"> Có cách đơn giản hơn hoặc đáng tin hơn không?</label>
+                </div>
+                <h4 class="text-xl font-bold text-slate-900 mt-8">Một vài ví dụ để bạn nhận diện loại công cụ</h4>
+                <p class="text-sm text-slate-600 mt-1">Tính năng và điều kiện sử dụng có thể thay đổi. Mở nguồn để kiểm tra thông tin mới nhất.</p>
+                <div id="tool-examples-container" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                    <article><h5 class="font-bold">ChatGPT</h5><p>Trợ lý AI/chatbot; có thể hỗ trợ viết, học và lập kế hoạch.</p><a href="https://help.openai.com/en/articles/12677804-what-is-chatgpt-faq">Nguồn chính thức · kiểm tra 30-12-2026</a></article>
+                    <article><h5 class="font-bold">Gemini</h5><p>Trợ lý AI/chatbot; tính năng thay đổi theo khu vực và gói.</p><a href="https://gemini.google.com/app">Nguồn chính thức · kiểm tra 30-12-2026</a></article>
+                    <article><h5 class="font-bold">Google Lens</h5><p>Tìm kiếm bằng hình ảnh và tra cứu ngữ cảnh.</p><a href="https://blog.google/products-and-platforms/products/search/google-lens-tips-2025/">Nguồn chính thức · kiểm tra 30-12-2026</a></article>
+                </div>
+            </section>
+
+            <div class="flex flex-wrap justify-between gap-4 pt-4">
+                <button onclick="switchTab('bai2')" class="px-6 py-3.5 rounded-2xl bg-white border border-slate-300 text-slate-700 text-lg font-bold hover:bg-slate-50 transition-all">← Quay lại Bài 2</button>
+                <button onclick="switchTab('bai4')" class="px-7 py-4 rounded-2xl bg-softblue-600 hover:bg-softblue-700 text-white text-lg font-bold shadow-md transition-all flex items-center gap-2">
+                    Tiếp theo: Bài 4 - An toàn & Chống lừa đảo
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                </button>
+            </div>
+            <section id="verification-checklist" tabindex="-1" aria-labelledby="verification-title" class="chapter-target bg-amberwarm-50 border border-amberwarm-100 rounded-3xl p-6 sm:p-8">
+                <p class="text-sm font-bold uppercase tracking-wide text-amberwarm-600">Chương 7 · Kiểm chứng</p>
+                <h3 id="verification-title" class="text-2xl font-extrabold text-slate-900 mt-1">Trước khi dùng câu trả lời của AI</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+                    <article class="rounded-2xl bg-white p-4"><h4 class="font-bold">1. So với yêu cầu</h4><p class="mt-1 text-slate-600">AI có trả lời đúng việc mình hỏi, đúng phạm vi và định dạng không?</p></article>
+                    <article class="rounded-2xl bg-white p-4"><h4 class="font-bold">2. Kiểm tra dữ kiện</h4><p class="mt-1 text-slate-600">Đối chiếu ngày tháng, con số, trích dẫn và nguồn với tài liệu gốc.</p></article>
+                    <article class="rounded-2xl bg-white p-4"><h4 class="font-bold">3. Tự quyết định</h4><p class="mt-1 text-slate-600">Sửa lỗi, bỏ thông tin riêng tư và nhờ người phù hợp duyệt việc quan trọng.</p></article>
+                </div>
+            </section>
+        </section>
+
+        <!-- ================= BÀI 4: AN TOÀN & CHỐNG LỪA ĐẢO ================= -->
+        <section id="tab-bai4" tabindex="-1" class="chapter-target tab-content hidden space-y-8">
+            <div class="border-b border-slate-200 pb-5">
+                <span class="text-softred-600 font-bold text-base uppercase tracking-wide">Bài học số 4 — Rất quan trọng</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">An toàn & Chống lừa đảo AI</h2>
+                <p class="text-lg text-slate-600 mt-2">Cả nhà cùng ghi nhớ các nguyên tắc bảo vệ bản thân và tiền bạc khi sử dụng công nghệ mới.</p>
+            </div>
+
+            <!-- Danh sách TUYỆT ĐỐI KHÔNG gửi cho AI -->
+            <div class="bg-softred-50 border-2 border-softred-100 rounded-3xl p-6 sm:p-8 shadow-sm">
+                <h3 class="text-2xl font-extrabold text-softred-600 mb-5 flex items-center gap-3">
+                    <span>⛔</span> Những thứ TUYỆT ĐỐI KHÔNG gửi cho AI
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm flex items-start gap-4">
+                        <span class="text-3xl shrink-0">🪪</span>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900">Giấy tờ tùy thân</h4>
+                            <p class="text-base text-slate-600 mt-1">Không chụp ảnh Căn cước công dân (CCCD), hộ chiếu, bằng lái xe hay sổ đỏ gửi lên AI.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm flex items-start gap-4">
+                        <span class="text-3xl shrink-0">🔑</span>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900">Mật khẩu & Mã OTP</h4>
+                            <p class="text-base text-slate-600 mt-1">Không bao giờ gõ mật khẩu điện thoại, mật khẩu ngân hàng hay mã OTP vào khung chat.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm flex items-start gap-4">
+                        <span class="text-3xl shrink-0">💳</span>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900">Tài khoản ngân hàng</h4>
+                            <p class="text-base text-slate-600 mt-1">Không chụp mặt trước/sau thẻ ngân hàng hoặc sao kê tài chính cá nhân đưa cho AI đọc.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm flex items-start gap-4">
+                        <span class="text-3xl shrink-0">💊</span>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900">Tự ý dùng thuốc theo AI</h4>
+                            <p class="text-base text-slate-600 mt-1">AI chỉ để tham khảo. Khi đau ốm hay cần uống thuốc, luôn hỏi bác sĩ thật trước tiên.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cách xác minh yêu cầu bất thường -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                <h3 class="text-2xl font-extrabold text-slate-900 mb-2 flex items-center gap-3">
+                    <span>🚨</span> Xác minh yêu cầu bất thường qua cuộc gọi hoặc tin nhắn
+                </h3>
+                <p class="text-base text-slate-600 mb-6">Ảnh và giọng nói giả có thể trông hoặc nghe rất thật. Đừng dựa vào dấu hiệu hình ảnh để kết luận; hãy xác minh yêu cầu qua một kênh bạn đã biết.</p>
+                
+                <div class="space-y-4">
+                    <div class="p-5 rounded-2xl bg-amberwarm-50 border border-amberwarm-100 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-amberwarm-600 text-white font-bold flex items-center justify-center shrink-0 mt-0.5">1</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900">Yêu cầu đến bất ngờ</h4>
+                            <p class="text-base text-slate-700 mt-1">Người gọi dùng số lạ, tài khoản mới hoặc câu chuyện khác thường mà bạn chưa thể xác nhận.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-amberwarm-50 border border-amberwarm-100 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-amberwarm-600 text-white font-bold flex items-center justify-center shrink-0 mt-0.5">2</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900">Thúc giục giữ bí mật hoặc hành động ngay</h4>
+                            <p class="text-base text-slate-700 mt-1">Yêu cầu chuyển tiền, cung cấp mã xác thực hoặc không được gọi cho người khác là lý do để dừng lại và kiểm tra.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-amberwarm-50 border border-amberwarm-100 flex items-start gap-4">
+                        <div class="w-9 h-9 rounded-full bg-amberwarm-600 text-white font-bold flex items-center justify-center shrink-0 mt-0.5">3</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900">Giọng và hình ảnh không xác thực danh tính</h4>
+                            <p class="text-base text-slate-700 mt-1">Công nghệ có thể giả cả hai. Một cuộc gọi nhìn rõ mặt vẫn không thay cho việc gọi lại số đã lưu.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-5 rounded-2xl bg-sage-50 border border-sage-100 text-lg text-slate-800">
+                    <strong class="text-sage-600">✅ Cách xử lý:</strong> Dừng cuộc gọi → Gọi lại bằng <strong>số đã lưu từ trước</strong> hoặc hỏi một người thân khác qua kênh riêng. Gia đình có thể thống nhất một câu xác minh bí mật.
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-between gap-4 pt-4">
+                <button onclick="switchTab('bai3')" class="px-6 py-3.5 rounded-2xl bg-white border border-slate-300 text-slate-700 text-lg font-bold hover:bg-slate-50 transition-all">← Quay lại Bài 3</button>
+                <button onclick="switchTab('bai5')" class="px-7 py-4 rounded-2xl bg-softblue-600 hover:bg-softblue-700 text-white text-lg font-bold shadow-md transition-all flex items-center gap-2">
+                    Tiếp theo: Bài 5 - Trắc nghiệm vui
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= BÀI 5: TRẮC NGHIỆM VUI (QUIZ 5 CÂU) ================= -->
+        <section id="tab-bai5" tabindex="-1" class="chapter-target tab-content hidden space-y-8">
+            <div class="border-b border-slate-200 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-purple-700 font-bold text-base uppercase tracking-wide">Bài học số 5</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Trắc nghiệm vui (5 câu tình huống)</h2>
+                    <p class="text-lg text-slate-600 mt-2">Chọn đáp án bạn thấy đúng nhất để xem giải thích ngay bên dưới nhé!</p>
+                </div>
+                <div class="bg-white px-5 py-3 rounded-2xl border border-slate-200 shadow-sm text-center shrink-0">
+                    <span class="text-sm text-slate-500 font-semibold block">Điểm của bạn</span>
+                    <span id="quiz-score" class="text-2xl font-extrabold text-softblue-600">0 / 5</span>
+                </div>
+            </div>
+
+            <!-- Danh sách 5 câu hỏi Quiz -->
+            <div id="quiz-container" class="space-y-6">
+                <noscript>
+                    <details><summary>AI trả lời điều nghe lạ thì làm gì?</summary><p>Kiểm tra lại thông tin trên nguồn độc lập hoặc hỏi người có chuyên môn.</p></details>
+                    <details><summary>Trước yêu cầu chuyển tiền gấp thì làm gì?</summary><p>Gọi lại số đã lưu hoặc hỏi người thân khác để xác minh.</p></details>
+                    <details><summary>Cách dùng AI khi học?</summary><p>Nhờ giải thích từng bước, rồi tự làm và đối chiếu với tài liệu.</p></details>
+                    <p class="mt-3">JavaScript đang tắt nên bài trắc nghiệm không chấm điểm; hãy đọc các câu trả lời trên để ôn tập.</p>
+                </noscript>
+            </div>
+
+            <!-- Hộp hoàn thành & Nút làm lại -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center space-y-4">
+                <p id="quiz-summary" class="text-lg sm:text-xl font-bold text-slate-800">Hãy chọn đáp án cho cả 5 câu hỏi để kiểm tra kiến thức nhé!</p>
+                <button onclick="resetQuiz()" class="px-8 py-4 rounded-2xl bg-softblue-600 hover:bg-softblue-700 text-white text-lg font-bold shadow-md transition-all inline-flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    Làm lại bài trắc nghiệm
+                </button>
+            </div>
+
+            <section id="gemini-practice" class="chapter-target mt-8 rounded-3xl bg-white border border-softblue-200 p-6 sm:p-8 shadow-sm" aria-labelledby="gemini-practice-title">
+                <span class="text-sm font-bold uppercase tracking-wide text-softblue-700">Thực hành trực tiếp · Gemini</span>
+                <h3 id="gemini-practice-title" class="text-2xl font-extrabold text-slate-900 mt-1">Thử đặt một câu hỏi cho AI</h3>
+                <p class="text-slate-600 mt-2">Không nhập mật khẩu, thông tin sức khỏe, dữ liệu công việc mật hoặc thông tin cá nhân của người khác.</p>
+                <form id="gemini-practice-form" class="mt-5 space-y-3">
+                    <label for="gemini-prompt" class="block font-bold text-slate-800">Bạn muốn AI giúp việc gì?</label>
+                    <textarea id="gemini-prompt" rows="4" maxlength="2000" required class="w-full rounded-2xl border border-slate-300 p-4 focus-visible:outline-softblue-600" placeholder="Ví dụ: Hãy gợi ý dàn ý email xin đổi lịch họp, giọng lịch sự và ngắn gọn."></textarea>
+                    <button id="gemini-submit" type="submit" class="rounded-xl bg-softblue-600 px-5 py-3 font-bold text-white hover:bg-softblue-700">Hỏi Gemini</button>
+                </form>
+                <p id="gemini-status" class="mt-4 text-slate-700" role="status" aria-live="polite"></p>
+                <div id="gemini-answer" class="mt-3 whitespace-pre-wrap rounded-2xl bg-slate-50 p-4 text-slate-800"></div>
+            </section>
+            <section id="next-step" aria-labelledby="next-step-title" class="chapter-target bg-sage-50 border border-sage-100 rounded-3xl p-6 sm:p-8">
+                <p class="text-sm font-bold uppercase tracking-wide text-sage-600">Bước tiếp theo</p>
+                <h3 id="next-step-title" class="text-2xl font-extrabold text-slate-900 mt-1">Chọn một việc nhỏ để thử cùng AI</h3>
+                <p class="text-slate-600 mt-2">Bắt đầu bằng dữ liệu giả lập, xem lại kết quả và ghi nhớ điều cần kiểm chứng.</p>
+                <div class="requires-js flex flex-wrap gap-3 mt-5">
+                    <button type="button" onclick="openChapter('office')" class="rounded-xl bg-white border border-sage-100 px-4 py-3 font-bold text-slate-800">Thử việc văn phòng</button>
+                    <button type="button" onclick="openChapter('study')" class="rounded-xl bg-white border border-sage-100 px-4 py-3 font-bold text-slate-800">Thử việc học tập</button>
+                    <button type="button" onclick="openChapter('business')" class="rounded-xl bg-white border border-sage-100 px-4 py-3 font-bold text-slate-800">Thử việc kinh doanh</button>
+                </div>
+                <noscript><p class="mt-4 text-sm text-slate-600">Bạn có thể cuộn lên phần bài thực hành để chọn tình huống văn phòng, học tập hoặc kinh doanh.</p></noscript>
+            </section>
+        </section>
+
+    </main>
+
+    <!-- Chân trang nhẹ nhàng -->
+    <footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-16 pt-8 border-t border-slate-200 text-center text-slate-500 text-sm sm:text-base">
+        <p class="font-semibold text-slate-600">Học AI Cùng Gia Đình — Dành cho mọi lứa tuổi</p>
+        <p class="mt-1">Học chậm rãi, dùng thông minh, luôn kiểm chứng thông tin và giữ an toàn trên mạng.</p>
+    </footer>
+
+    <script src="site-content.js"></script>
+    <script>
+        // ================= DỮ LIỆU KHO CÂU LỆNH MẪU (BÀI 3) =================
+        const promptData = [
+            {
+                category: 'doisong',
+                label: '🍲 Đời sống & Nấu ăn',
+                badgeClass: 'bg-amberwarm-100 text-amberwarm-600',
+                title: 'Gợi ý món ngon từ đồ sẵn trong tủ lạnh',
+                text: 'Nhà tôi có 4 người lớn. Trong tủ lạnh đang còn thịt gà, cà rốt và hành tây. Hãy gợi ý giúp tôi 2 món ăn Việt Nam dễ nấu, không quá cay và chỉ từng bước ngắn gọn.'
+            },
+            {
+                category: 'doisong',
+                label: '🍲 Đời sống & Nấu ăn',
+                badgeClass: 'bg-amberwarm-100 text-amberwarm-600',
+                title: 'Thực đơn tốt cho sức khỏe người lớn tuổi',
+                text: 'Bố mẹ tôi 60 tuổi, muốn ăn nhạt và ít dầu mỡ. Hãy gợi ý thực đơn 3 bữa ăn sáng, trưa, tối dễ tiêu hóa và ngon miệng cho 1 ngày.'
+            },
+            {
+                category: 'giadinh',
+                label: '👨‍👩‍👧‍👦 Gia đình & Tin nhắn',
+                badgeClass: 'bg-softblue-100 text-softblue-700',
+                title: 'Viết lời chúc sinh nhật ấm áp',
+                text: 'Hãy viết giúp tôi 3 câu chúc sinh nhật ngắn gọn, tình cảm và ấm áp để gửi cho con gái tôi vào nhóm Zalo gia đình.'
+            },
+            {
+                category: 'giadinh',
+                label: '👨‍👩‍👧‍👦 Gia đình & Tin nhắn',
+                badgeClass: 'bg-softblue-100 text-softblue-700',
+                title: 'Lên lịch trình đi du lịch nhẹ nhàng',
+                text: 'Gia đình tôi có cả người lớn tuổi định đi Đà Lạt 3 ngày 2 đêm. Hãy gợi ý lịch trình đi chơi nhẹ nhàng, ít leo dốc và quán ăn ngon dễ ăn.'
+            },
+            {
+                category: 'hoctap',
+                label: '📚 Học tập & Làm việc',
+                badgeClass: 'bg-sage-100 text-sage-600',
+                title: 'Tóm tắt một đoạn văn hoặc bài báo dài',
+                text: 'Hãy tóm tắt đoạn văn bản dưới đây thành 5 gạch đầu dòng dễ hiểu nhất, không dùng từ ngữ chuyên ngành: [Dán văn bản vào đây]'
+            },
+            {
+                category: 'hoctap',
+                label: '📚 Học tập & Làm việc',
+                badgeClass: 'bg-sage-100 text-sage-600',
+                title: 'Giúp con học bài mà không chép đáp án',
+                text: 'Con tôi đang học lớp 7 và chưa hiểu dạng bài này. Đừng cho đáp án ngay, hãy gợi ý từng bước đơn giản để cháu tự làm và hiểu bản chất.'
+            }
+        ];
+
+        // ================= DỮ LIỆU TRẮC NGHIỆM (BÀI 5) =================
+        const quizData = [
+            {
+                question: 'Câu 1: Khi AI trả lời một thông tin rất thuyết phục nhưng bạn thấy hơi lạ, bạn nên làm gì?',
+                options: [
+                    'Tin ngay lập tức vì máy tính luôn đúng 100%.',
+                    'Kiểm tra lại trên báo chí chính thống hoặc hỏi người có chuyên môn.',
+                    'Chia sẻ ngay lên Facebook cho mọi người cùng biết.'
+                ],
+                correct: 1,
+                explanation: 'AI đôi khi bị "ảo giác" (tự bịa thông tin nghe rất thật). Vì vậy, với thông tin quan trọng hãy luôn kiểm chứng lại nhé!'
+            },
+            {
+                question: 'Câu 2: Thứ nào sau đây TUYỆT ĐỐI KHÔNG được chụp gửi cho AI?',
+                options: [
+                    'Ảnh chụp một đĩa rau muống hoặc cái cây lạ.',
+                    'Ảnh chụp một bài toán lớp 6 khó hiểu.',
+                    'Ảnh chụp Căn cước công dân (CCCD) hoặc thẻ ngân hàng.'
+                ],
+                correct: 2,
+                explanation: 'Giấy tờ tùy thân, mật khẩu và thông tin ngân hàng là dữ liệu bí mật, tuyệt đối không gửi lên bất kỳ công cụ AI nào.'
+            },
+            {
+                question: 'Câu 3: Có cuộc gọi video từ người thân báo đang cấp cứu, hình hơi mờ và giục chuyển tiền gấp vào tài khoản lạ. Bạn làm gì đầu tiên?',
+                options: [
+                    'Cúp máy, gọi lại bằng số điện thoại thường hoặc gọi cho người nhà khác để kiểm chứng.',
+                    'Chuyển tiền ngay cho yên tâm rồi tính sau.',
+                    'Hỏi lại ngay trong cuộc gọi video đó.'
+                ],
+                correct: 0,
+                explanation: 'Đó rất có thể là lừa đảo giả mạo Deepfake! Hãy luôn bình tĩnh cúp máy và gọi lại bằng số điện thoại di động thông thường.'
+            },
+            {
+                question: 'Câu 4: Cách nào giúp AI trả lời đúng ý và dễ hiểu nhất?',
+                options: [
+                    'Gõ 1–2 chữ thật ngắn cho nhanh.',
+                    'Nói rõ hoàn cảnh (cho ai/việc gì), yêu cầu cụ thể và dặn AI viết ngắn gọn.',
+                    'Chỉ gõ bằng tiếng Anh.'
+                ],
+                correct: 1,
+                explanation: 'Áp dụng công thức 3 bước: Vai trò/Ngữ cảnh + Yêu cầu cụ thể + Định dạng mong muốn sẽ giúp AI hiểu bạn nhất.'
+            },
+            {
+                question: 'Câu 5: Nếu người lớn tuổi ngại gõ chữ nhỏ trên điện thoại khi dùng AI, có cách nào tiện hơn không?',
+                options: [
+                    'Bấm vào biểu tượng chiếc Micro 🎙️ rồi nói chuyện bình thường bằng tiếng Việt.',
+                    'Bắt buộc phải mua máy tính bàn mới dùng được.',
+                    'Không có cách nào khác.'
+                ],
+                correct: 0,
+                explanation: 'Cả Google Gemini và ChatGPT đều có nút Micro nghe tiếng Việt rất chuẩn, ông bà bố mẹ chỉ cần bấm và nói như gọi điện thoại.'
+            }
+        ];
+
+        // Trạng thái Quiz
+        let userAnswers = new Array(quizData.length).fill(null);
+
+        // ================= HÀM CHUYỂN TAB =================
+        function switchTab(tabId) {
+            // Ẩn tất cả các phần
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Hiện phần được chọn
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Cập nhật giao diện nút menu
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-tab') === tabId) {
+                    btn.className = 'nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 bg-softblue-600 text-white shadow-sm';
+                    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                } else {
+                    btn.className = 'nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-softblue-50 hover:text-softblue-700';
+                }
+            });
+
+            // Cuộn lên đầu trang mượt mà
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Gắn sự kiện click cho các nút nav
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        });
+
+        // ================= HÀM HIỂN THỊ & COPY CÂU LỆNH =================
+        function renderPrompts(filter = 'all') {
+            const container = document.getElementById('prompts-container');
+            const filtered = window.AiLearningContent.filterPrompts(filter, promptData);
+            
+            container.innerHTML = filtered.map((item, idx) => `
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between gap-4 hover:border-softblue-300 transition-all">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs sm:text-sm font-bold ${item.badgeClass} mb-3">${item.label}</span>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">${item.title}</h3>
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-base sm:text-lg text-slate-700 leading-relaxed select-all" id="prompt-text-${idx}">"${item.text}"</div>
+                    </div>
+                    <button onclick="copyText('${item.text.replace(/'/g, "\\'")}')" class="w-full py-3.5 rounded-2xl bg-softblue-50 hover:bg-softblue-600 text-softblue-700 hover:text-white border border-softblue-200 hover:border-softblue-600 font-bold text-base sm:text-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        Sao chép câu lệnh
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderPracticeScenarios() {
+            const container = document.getElementById('practice-container');
+            container.replaceChildren();
+            window.AiLearningContent.practiceScenarios.forEach((scenario) => {
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-2xl border border-slate-200 p-5 sm:p-6';
+                card.classList.add('chapter-target');
+
+                const title = document.createElement('h4');
+                title.className = 'text-xl font-bold text-slate-900';
+                card.id = 'practice-scenario-' + scenario.id;
+                card.tabIndex = -1;
+                title.textContent = scenario.title;
+                const context = document.createElement('p');
+                context.className = 'text-slate-600 mt-2';
+                context.textContent = scenario.context;
+                const initial = document.createElement('p');
+                initial.className = 'mt-3 rounded-xl bg-slate-50 p-3 text-slate-800';
+                initial.textContent = `Yêu cầu ban đầu: “${scenario.initialPrompt}”`;
+                const label = document.createElement('label');
+                label.className = 'block font-semibold text-slate-800 mt-4';
+                label.htmlFor = `practice-input-${scenario.id}`;
+                label.textContent = 'Bạn sẽ viết yêu cầu rõ hơn như thế nào?';
+                const input = document.createElement('textarea');
+                input.id = `practice-input-${scenario.id}`;
+                input.className = 'mt-2 w-full rounded-xl border border-slate-300 p-3 text-base focus:outline-none focus:ring-2 focus:ring-softblue-500';
+                input.rows = 3;
+                input.maxLength = 500;
+                input.placeholder = 'Thử thêm mục tiêu, hoàn cảnh và cách bạn muốn nhận kết quả…';
+                input.setAttribute('aria-describedby', `practice-note-${scenario.id}`);
+                const note = document.createElement('p');
+                note.id = `practice-note-${scenario.id}`;
+                note.className = 'text-sm text-slate-500 mt-1';
+                note.textContent = 'Bài làm không được lưu hoặc gửi đến dịch vụ AI.';
+
+                const reveal = document.createElement('details');
+                reveal.className = 'mt-4 rounded-xl border border-softblue-100 bg-softblue-50 p-4';
+                const summary = document.createElement('summary');
+                summary.className = 'cursor-pointer font-bold text-softblue-700';
+                summary.textContent = 'Xem prompt gợi ý và điều cần kiểm tra';
+                const prompt = document.createElement('p');
+                prompt.className = 'mt-3 text-slate-800';
+                prompt.textContent = `Prompt gợi ý: ${scenario.examplePrompt}`;
+                const answer = document.createElement('p');
+                answer.className = 'mt-3 text-slate-700';
+                answer.textContent = `Câu trả lời mẫu cần xem lại: ${scenario.sampleAnswer}`;
+                const checks = document.createElement('ul');
+                checks.className = 'mt-3 list-disc pl-5 space-y-1 text-slate-700';
+                scenario.checks.forEach((check) => {
+                    const item = document.createElement('li');
+                    item.textContent = check;
+                    checks.appendChild(item);
+                });
+                reveal.append(summary, prompt, answer, checks);
+                card.append(title, context, initial, label, input, note, reveal);
+                container.appendChild(card);
+            });
+        }
+
+        function renderAiGroups() {
+            const container = document.getElementById('ai-groups-container');
+            container.replaceChildren();
+            Object.entries(window.AiLearningContent.aiGroups).forEach(([groupId, group]) => {
+                const card = document.createElement('article');
+                card.className = 'rounded-2xl border border-slate-200 bg-slate-50 p-4';
+                card.dataset.group = groupId;
+                const title = document.createElement('h4');
+                title.className = 'text-lg font-bold text-slate-900';
+                title.textContent = group.name;
+                const tasks = document.createElement('p');
+                tasks.className = 'text-slate-700 mt-2';
+                tasks.textContent = group.tasks.join(' ');
+                const limit = document.createElement('p');
+                limit.className = 'text-sm text-slate-600 mt-2';
+                limit.textContent = `Điều cần nhớ: ${group.limitation}`;
+                card.append(title, tasks, limit);
+                container.appendChild(card);
+            });
+        }
+
+        function renderToolCompass() {
+            const checklist = document.getElementById('tool-compass-container');
+            checklist.replaceChildren();
+            window.AiLearningContent.toolChecklist.forEach((item, index) => {
+                const label = document.createElement('label');
+                label.className = 'flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 cursor-pointer';
+                const input = document.createElement('input');
+                input.type = 'checkbox';
+                input.className = 'mt-1 h-5 w-5 accent-blue-700';
+                input.id = `tool-check-${item.id}`;
+                const text = document.createElement('span');
+                text.className = 'text-slate-800';
+                text.textContent = `${index + 1}. ${item.question}`;
+                label.htmlFor = input.id;
+                label.append(input, text);
+                checklist.appendChild(label);
+            });
+
+            const examples = document.getElementById('tool-examples-container');
+            examples.replaceChildren();
+            window.AiLearningContent.toolExamples.forEach((tool) => {
+                const card = document.createElement('article');
+                card.className = 'rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col';
+                const title = document.createElement('h5');
+                title.className = 'font-bold text-slate-900 text-lg';
+                title.textContent = tool.name;
+                const type = document.createElement('p');
+                type.className = 'text-sm font-semibold text-softblue-700 mt-1';
+                type.textContent = tool.type;
+                const tasks = document.createElement('p');
+                tasks.className = 'text-sm text-slate-700 mt-3';
+                tasks.textContent = `Ví dụ việc phù hợp: ${tool.taskTypes.join(', ')}.`;
+                const note = document.createElement('p');
+                note.className = 'text-sm text-slate-600 mt-2';
+                note.textContent = tool.note;
+                const link = document.createElement('a');
+                link.className = 'mt-auto pt-4 font-bold text-softblue-700 underline';
+                link.href = tool.url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = `Nguồn chính thức · kiểm tra ${tool.reviewedAt}`;
+                card.append(title, type, tasks, note, link);
+                examples.appendChild(card);
+            });
+        }
+
+        function filterPrompts(category, clickedBtn) {
+            document.querySelectorAll('.prompt-filter').forEach(btn => {
+                btn.className = 'prompt-filter px-5 py-2.5 rounded-full text-base font-bold bg-white border border-slate-300 text-slate-700 hover:bg-softblue-50 transition-all';
+            });
+            clickedBtn.className = 'prompt-filter px-5 py-2.5 rounded-full text-base font-bold bg-slate-900 text-white transition-all';
+            renderPrompts(category);
+        }
+
+        function copyText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            let copied = false;
+            try {
+                copied = document.execCommand('copy');
+            } catch (err) {
+                copied = false;
+            }
+            document.body.removeChild(textarea);
+            if (copied) {
+                showToast('Đã sao chép! Bạn dán vào AI để dùng nhé.');
+            } else {
+                showToast('Trình duyệt chưa sao chép. Hãy bôi đen câu lệnh trên thẻ rồi nhấn Ctrl+C.', 10000);
+            }
+        }
+
+        let toastTimer;
+        function showToast(msg, duration = 2500) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, duration);
+        }
+
+        // ================= HÀM TRẮC NGHIỆM (QUIZ) =================
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizData.map((q, qIdx) => {
+                const answered = userAnswers[qIdx] !== null;
+                const isCorrect = userAnswers[qIdx] === q.correct;
+
+                const optionsHtml = q.options.map((opt, oIdx) => {
+                    let btnClass = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-softblue-50 hover:border-softblue-300';
+                    let icon = '';
+
+                    if (answered) {
+                        if (oIdx === q.correct) {
+                            btnClass = 'bg-sage-50 border-sage-600 text-sage-600 font-bold';
+                            icon = '✅ ';
+                        } else if (oIdx === userAnswers[qIdx] && oIdx !== q.correct) {
+                            btnClass = 'bg-softred-50 border-softred-600 text-softred-600 font-bold';
+                            icon = '❌ ';
+                        } else {
+                            btnClass = 'bg-slate-50 border-slate-200 text-slate-400';
+                        }
+                    }
+
+                    return `
+                        <button ${answered ? 'disabled' : ''} onclick="selectAnswer(${qIdx}, ${oIdx})" class="w-full text-left p-4 sm:p-5 rounded-2xl border-2 text-base sm:text-lg transition-all cursor-pointer disabled:cursor-default ${btnClass}">
+                            ${icon}${opt}
+                        </button>
+                    `;
+                }).join('');
+
+                const feedbackHtml = answered ? `
+                    <div class="mt-4 p-4 sm:p-5 rounded-2xl ${isCorrect ? 'bg-sage-50 border border-sage-100 text-slate-800' : 'bg-softred-50 border border-softred-100 text-slate-800'} text-base sm:text-lg leading-relaxed">
+                        <strong class="${isCorrect ? 'text-sage-600' : 'text-softred-600'}">
+                            ${isCorrect ? '🎉 Chính xác!' : '💡 Chưa đúng rồi!'}
+                        </strong>
+                        ${q.explanation}
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-slate-900 mb-5 leading-snug">${q.question}</h3>
+                        <div class="space-y-3">
+                            ${optionsHtml}
+                        </div>
+                        ${feedbackHtml}
+                    </div>
+                `;
+            }).join('');
+
+            updateScore();
+        }
+
+        function selectAnswer(qIdx, oIdx) {
+            if (userAnswers[qIdx] !== null) return;
+            userAnswers[qIdx] = oIdx;
+            renderQuiz();
+        }
+
+        function updateScore() {
+            const score = userAnswers.reduce((acc, ans, idx) => acc + (ans === quizData[idx].correct ? 1 : 0), 0);
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            document.getElementById('quiz-score').textContent = `${score} / ${quizData.length}`;
+
+            const summary = document.getElementById('quiz-summary');
+            if (answeredCount === quizData.length) {
+                if (score === 5) {
+                    summary.textContent = '🌟 Tuyệt vời! Bạn đã nắm vững toàn bộ kiến thức học AI an toàn cho gia đình!';
+                    summary.className = 'text-xl font-extrabold text-sage-600';
+                } else if (score >= 3) {
+                    summary.textContent = `👍 Khá tốt! Bạn trả lời đúng ${score}/5 câu. Xem lại phần giải thích để nhớ kỹ hơn nhé!`;
+                    summary.className = 'text-xl font-bold text-softblue-700';
+                } else {
+                    summary.textContent = `Bạn đúng ${score}/5 câu. Không sao cả, bấm "Làm lại" để ôn thêm nhé!`;
+                    summary.className = 'text-xl font-bold text-amberwarm-600';
+                }
+            } else {
+                summary.textContent = `Bạn đã trả lời ${answeredCount}/${quizData.length} câu. Tiếp tục chọn đáp án nhé!`;
+                summary.className = 'text-lg sm:text-xl font-bold text-slate-800';
+            }
+        }
+
+        function resetQuiz() {
+            userAnswers = new Array(quizData.length).fill(null);
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+
+        function renderChapterNav() {
+            const container = document.getElementById('chapter-nav-container');
+            if (!container) return;
+            container.replaceChildren();
+            window.AiLearningContent.chapters.forEach((chapter) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'whitespace-nowrap px-3 py-2 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-softblue-50 hover:text-softblue-700';
+                button.textContent = chapter.number + '. ' + chapter.title;
+                button.setAttribute('aria-label', 'Mở chương ' + chapter.number + ': ' + chapter.title);
+                button.dataset.chapter = chapter.id;
+                button.dataset.tab = chapter.tabId;
+                button.setAttribute('aria-controls', 'tab-' + chapter.tabId);
+                button.addEventListener('click', () => openChapter(chapter.id));
+                container.append(button);
+            });
+        }
+        function renderChapters() {
+            const container = document.getElementById('chapters-container');
+            if (!container) return;
+            container.replaceChildren();
+            const icons = ['📖', '🧭', '💬', '💼', '📚', '📈', '🔎', '🛡️', '🎯'];
+            window.AiLearningContent.chapters.forEach((chapter, index) => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'text-left bg-white p-5 rounded-3xl border border-slate-200 shadow-sm hover:border-softblue-400 hover:shadow-md transition-all';
+                card.setAttribute('aria-label', 'Mở chương ' + chapter.number + ': ' + chapter.title);
+                const icon = document.createElement('span');
+                icon.className = 'text-2xl';
+                icon.setAttribute('aria-hidden', 'true');
+                icon.textContent = icons[index] || '📘';
+                const number = document.createElement('span');
+                number.className = 'block mt-3 text-xs font-bold uppercase tracking-wide text-softblue-700';
+                number.textContent = 'Chương ' + chapter.number + ' · khoảng 3 phút';
+                const title = document.createElement('span');
+                title.className = 'block mt-1 text-lg font-bold text-slate-900';
+                title.textContent = chapter.title;
+                const summary = document.createElement('span');
+                summary.className = 'block mt-2 text-sm leading-relaxed text-slate-600';
+                summary.textContent = chapter.summary;
+                card.append(icon, number, title, summary);
+                card.addEventListener('click', () => openChapter(chapter.id));
+                container.append(card);
+            });
+        }
+
+        function openChapter(chapterId) {
+            const chapter = window.AiLearningContent.chapters.find((item) => item.id === chapterId);
+            if (!chapter) return;
+            switchTab(chapter.tabId);
+            const destination = document.getElementById(chapter.targetId);
+            if (destination) {
+                destination.focus({ preventScroll: true });
+                destination.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        function renderAiMechanics() {
+            const lesson = window.AiLearningContent.lessons.aiMechanics;
+            const steps = document.getElementById('ai-mechanics-steps');
+            steps.replaceChildren();
+            lesson.steps.forEach((step, index) => {
+                const item = document.createElement('li');
+                item.className = 'rounded-2xl bg-slate-50 border border-slate-200 p-4 text-slate-700 leading-relaxed';
+                item.textContent = `${index + 1}. ${step}`;
+                steps.appendChild(item);
+            });
+            document.getElementById('ai-mechanics-why-wrong').textContent = `Vì sao AI có thể sai? ${lesson.whyWrong}`;
+            document.getElementById('ai-mechanics-not-human').textContent = `Điều cần nhớ: ${lesson.notHumanThinking}`;
+
+            const terms = document.getElementById('ai-terms-container');
+            terms.replaceChildren();
+            Object.values(window.AiLearningContent.terms).forEach((term) => {
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-2xl border border-slate-200 p-4';
+                const title = document.createElement('h4');
+                title.className = 'font-bold text-slate-900 text-lg';
+                title.textContent = term.name;
+                const definition = document.createElement('p');
+                definition.className = 'text-slate-700 mt-2';
+                definition.textContent = term.definition;
+                const example = document.createElement('p');
+                example.className = 'text-sm text-slate-600 mt-2';
+                example.textContent = `Ví dụ: ${term.example}`;
+                card.append(title, definition, example);
+                terms.appendChild(card);
+            });
+        }
+
+        // Khởi tạo dữ liệu khi tải trang
+        window.onload = function() {
+            renderChapterNav();
+        renderChapters();
+            renderAiMechanics();
+            renderAiGroups();
+            renderPrompts('all');
+            renderPracticeScenarios();
+            renderToolCompass();
+            renderQuiz();
+        };
+
+        document.getElementById('gemini-practice-form')?.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const prompt = document.getElementById('gemini-prompt').value.trim();
+            const status = document.getElementById('gemini-status');
+            const answer = document.getElementById('gemini-answer');
+            const submit = document.getElementById('gemini-submit');
+            if (!prompt) return;
+            submit.disabled = true;
+            status.textContent = 'Đang chờ Gemini trả lời…';
+            answer.textContent = '';
+            try {
+                const response = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt }) });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || 'Chưa kết nối được Gemini.');
+                answer.textContent = result.text;
+                status.textContent = 'Hãy đọc lại câu trả lời và kiểm chứng thông tin quan trọng.';
+            } catch (error) {
+                status.textContent = error.message || 'Chưa kết nối được Gemini.';
+            } finally {
+                submit.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
