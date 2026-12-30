@@ -333,6 +333,12 @@
                 <div id="ai-terms-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5"></div>
             </section>
 
+            <section aria-labelledby="ai-groups-title" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <h3 id="ai-groups-title" class="text-2xl font-extrabold text-slate-900">Các nhóm AI theo việc chúng hỗ trợ</h3>
+                <p class="text-slate-600 mt-2">Một ứng dụng có thể kết hợp nhiều nhóm. Hãy bắt đầu từ việc bạn muốn làm, không cần học tên mọi công cụ.</p>
+                <div id="ai-groups-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5"></div>
+            </section>
+
             <!-- Nút chuyển bài -->
             <div class="flex justify-end pt-4">
                 <button onclick="switchTab('bai2')" class="px-7 py-4 rounded-2xl bg-softblue-600 hover:bg-softblue-700 text-white text-lg font-bold shadow-md transition-all flex items-center gap-2">
@@ -439,6 +445,22 @@
                 <!-- Sẽ được điền bởi JavaScript -->
             </div>
 
+            <section aria-labelledby="practice-title" class="bg-softblue-50 border border-softblue-100 rounded-3xl p-6 sm:p-8">
+                <span class="text-sm font-bold uppercase tracking-wide text-softblue-700">Thử làm ngay</span>
+                <h3 id="practice-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Luyện dùng AI trong việc thật</h3>
+                <p class="text-slate-700 mt-2">Viết thử yêu cầu của bạn, rồi mở gợi ý để so sánh. Nội dung bạn nhập chỉ nằm trên trang này, không được gửi đi.</p>
+                <div id="practice-container" class="grid grid-cols-1 gap-4 mt-5"></div>
+            </section>
+
+            <section aria-labelledby="tool-compass-title" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <h3 id="tool-compass-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900">La bàn đánh giá một công cụ AI mới</h3>
+                <p class="text-slate-600 mt-2">Trả lời các câu hỏi này trước khi dùng công cụ cho việc thật. Tích vào đây chỉ để tự nhắc; trạng thái không được lưu.</p>
+                <div id="tool-compass-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-5"></div>
+                <h4 class="text-xl font-bold text-slate-900 mt-8">Một vài ví dụ để bạn nhận diện loại công cụ</h4>
+                <p class="text-sm text-slate-600 mt-1">Tính năng và điều kiện sử dụng có thể thay đổi. Mở nguồn để kiểm tra thông tin mới nhất.</p>
+                <div id="tool-examples-container" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4"></div>
+            </section>
+
             <div class="flex flex-wrap justify-between gap-4 pt-4">
                 <button onclick="switchTab('bai2')" class="px-6 py-3.5 rounded-2xl bg-white border border-slate-300 text-slate-700 text-lg font-bold hover:bg-slate-50 transition-all">← Quay lại Bài 2</button>
                 <button onclick="switchTab('bai4')" class="px-7 py-4 rounded-2xl bg-softblue-600 hover:bg-softblue-700 text-white text-lg font-bold shadow-md transition-all flex items-center gap-2">
@@ -493,41 +515,41 @@
                 </div>
             </div>
 
-            <!-- 3 dấu hiệu nhận biết cuộc gọi/video giả mạo Deepfake -->
+            <!-- Cách xác minh yêu cầu bất thường -->
             <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
                 <h3 class="text-2xl font-extrabold text-slate-900 mb-2 flex items-center gap-3">
-                    <span>🚨</span> 3 dấu hiệu nhận biết cuộc gọi/video giả mạo (Deepfake)
+                    <span>🚨</span> Xác minh yêu cầu bất thường qua cuộc gọi hoặc tin nhắn
                 </h3>
-                <p class="text-base text-slate-600 mb-6">Nếu người thân gọi video từ số lạ hoặc Facebook hỏi mượn tiền gấp, hãy kiểm tra ngay:</p>
+                <p class="text-base text-slate-600 mb-6">Ảnh và giọng nói giả có thể trông hoặc nghe rất thật. Đừng dựa vào dấu hiệu hình ảnh để kết luận; hãy xác minh yêu cầu qua một kênh bạn đã biết.</p>
                 
                 <div class="space-y-4">
                     <div class="p-5 rounded-2xl bg-amberwarm-50 border border-amberwarm-100 flex items-start gap-4">
                         <div class="w-9 h-9 rounded-full bg-amberwarm-600 text-white font-bold flex items-center justify-center shrink-0 mt-0.5">1</div>
                         <div>
-                            <h4 class="text-lg font-bold text-slate-900">Miệng lệch tiếng, mắt ít chớp</h4>
-                            <p class="text-base text-slate-700 mt-1">Hình ảnh hơi mờ, ánh sáng quanh khuôn mặt không tự nhiên, khẩu hình miệng khớp hơi chậm so với giọng nói.</p>
+                            <h4 class="text-lg font-bold text-slate-900">Yêu cầu đến bất ngờ</h4>
+                            <p class="text-base text-slate-700 mt-1">Người gọi dùng số lạ, tài khoản mới hoặc câu chuyện khác thường mà bạn chưa thể xác nhận.</p>
                         </div>
                     </div>
 
                     <div class="p-5 rounded-2xl bg-amberwarm-50 border border-amberwarm-100 flex items-start gap-4">
                         <div class="w-9 h-9 rounded-full bg-amberwarm-600 text-white font-bold flex items-center justify-center shrink-0 mt-0.5">2</div>
                         <div>
-                            <h4 class="text-lg font-bold text-slate-900">Cuộc gọi chập chờn và tắt rất nhanh</h4>
-                            <p class="text-base text-slate-700 mt-1">Kẻ gian cố tình để cuộc gọi chỉ vài giây, viện cớ "sóng yếu" để bạn không kịp nhìn kỹ mặt hay hỏi chuyện riêng.</p>
+                            <h4 class="text-lg font-bold text-slate-900">Thúc giục giữ bí mật hoặc hành động ngay</h4>
+                            <p class="text-base text-slate-700 mt-1">Yêu cầu chuyển tiền, cung cấp mã xác thực hoặc không được gọi cho người khác là lý do để dừng lại và kiểm tra.</p>
                         </div>
                     </div>
 
                     <div class="p-5 rounded-2xl bg-amberwarm-50 border border-amberwarm-100 flex items-start gap-4">
                         <div class="w-9 h-9 rounded-full bg-amberwarm-600 text-white font-bold flex items-center justify-center shrink-0 mt-0.5">3</div>
                         <div>
-                            <h4 class="text-lg font-bold text-slate-900">Thúc giục chuyển tiền ngay lập tức</h4>
-                            <p class="text-base text-slate-700 mt-1">Tạo tâm lý hoảng loạn (tai nạn, cấp cứu, công an gọi) và bắt chuyển tiền vào một số tài khoản mang tên người lạ.</p>
+                            <h4 class="text-lg font-bold text-slate-900">Giọng và hình ảnh không xác thực danh tính</h4>
+                            <p class="text-base text-slate-700 mt-1">Công nghệ có thể giả cả hai. Một cuộc gọi nhìn rõ mặt vẫn không thay cho việc gọi lại số đã lưu.</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="mt-6 p-5 rounded-2xl bg-sage-50 border border-sage-100 text-lg text-slate-800">
-                    <strong class="text-sage-600">✅ Cách xử lý chuẩn:</strong> Bình tĩnh <strong>cúp máy</strong> → Gọi lại bằng <strong>số điện thoại di động thông thường</strong> (hoặc gọi cho người nhà khác đang ở cạnh người đó) để xác minh!
+                    <strong class="text-sage-600">✅ Cách xử lý:</strong> Dừng cuộc gọi → Gọi lại bằng <strong>số đã lưu từ trước</strong> hoặc hỏi một người thân khác qua kênh riêng. Gia đình có thể thống nhất một câu xác minh bí mật.
                 </div>
             </div>
 
@@ -714,7 +736,7 @@
         // ================= HÀM HIỂN THỊ & COPY CÂU LỆNH =================
         function renderPrompts(filter = 'all') {
             const container = document.getElementById('prompts-container');
-            const filtered = filter === 'all' ? promptData : promptData.filter(p => p.category === filter);
+            const filtered = window.AiLearningContent.filterPrompts(filter, promptData);
             
             container.innerHTML = filtered.map((item, idx) => `
                 <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between gap-4 hover:border-softblue-300 transition-all">
@@ -729,6 +751,129 @@
                     </button>
                 </div>
             `).join('');
+        }
+
+        function renderPracticeScenarios() {
+            const container = document.getElementById('practice-container');
+            container.replaceChildren();
+            window.AiLearningContent.practiceScenarios.forEach((scenario) => {
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-2xl border border-slate-200 p-5 sm:p-6';
+
+                const title = document.createElement('h4');
+                title.className = 'text-xl font-bold text-slate-900';
+                title.textContent = scenario.title;
+                const context = document.createElement('p');
+                context.className = 'text-slate-600 mt-2';
+                context.textContent = scenario.context;
+                const initial = document.createElement('p');
+                initial.className = 'mt-3 rounded-xl bg-slate-50 p-3 text-slate-800';
+                initial.textContent = `Yêu cầu ban đầu: “${scenario.initialPrompt}”`;
+                const label = document.createElement('label');
+                label.className = 'block font-semibold text-slate-800 mt-4';
+                label.htmlFor = `practice-input-${scenario.id}`;
+                label.textContent = 'Bạn sẽ viết yêu cầu rõ hơn như thế nào?';
+                const input = document.createElement('textarea');
+                input.id = `practice-input-${scenario.id}`;
+                input.className = 'mt-2 w-full rounded-xl border border-slate-300 p-3 text-base focus:outline-none focus:ring-2 focus:ring-softblue-500';
+                input.rows = 3;
+                input.maxLength = 500;
+                input.placeholder = 'Thử thêm mục tiêu, hoàn cảnh và cách bạn muốn nhận kết quả…';
+                input.setAttribute('aria-describedby', `practice-note-${scenario.id}`);
+                const note = document.createElement('p');
+                note.id = `practice-note-${scenario.id}`;
+                note.className = 'text-sm text-slate-500 mt-1';
+                note.textContent = 'Bài làm không được lưu hoặc gửi đến dịch vụ AI.';
+
+                const reveal = document.createElement('details');
+                reveal.className = 'mt-4 rounded-xl border border-softblue-100 bg-softblue-50 p-4';
+                const summary = document.createElement('summary');
+                summary.className = 'cursor-pointer font-bold text-softblue-700';
+                summary.textContent = 'Xem prompt gợi ý và điều cần kiểm tra';
+                const prompt = document.createElement('p');
+                prompt.className = 'mt-3 text-slate-800';
+                prompt.textContent = `Prompt gợi ý: ${scenario.examplePrompt}`;
+                const answer = document.createElement('p');
+                answer.className = 'mt-3 text-slate-700';
+                answer.textContent = `Câu trả lời mẫu cần xem lại: ${scenario.sampleAnswer}`;
+                const checks = document.createElement('ul');
+                checks.className = 'mt-3 list-disc pl-5 space-y-1 text-slate-700';
+                scenario.checks.forEach((check) => {
+                    const item = document.createElement('li');
+                    item.textContent = check;
+                    checks.appendChild(item);
+                });
+                reveal.append(summary, prompt, answer, checks);
+                card.append(title, context, initial, label, input, note, reveal);
+                container.appendChild(card);
+            });
+        }
+
+        function renderAiGroups() {
+            const container = document.getElementById('ai-groups-container');
+            container.replaceChildren();
+            Object.entries(window.AiLearningContent.aiGroups).forEach(([groupId, group]) => {
+                const card = document.createElement('article');
+                card.className = 'rounded-2xl border border-slate-200 bg-slate-50 p-4';
+                card.dataset.group = groupId;
+                const title = document.createElement('h4');
+                title.className = 'text-lg font-bold text-slate-900';
+                title.textContent = group.name;
+                const tasks = document.createElement('p');
+                tasks.className = 'text-slate-700 mt-2';
+                tasks.textContent = group.tasks.join(' ');
+                const limit = document.createElement('p');
+                limit.className = 'text-sm text-slate-600 mt-2';
+                limit.textContent = `Điều cần nhớ: ${group.limitation}`;
+                card.append(title, tasks, limit);
+                container.appendChild(card);
+            });
+        }
+
+        function renderToolCompass() {
+            const checklist = document.getElementById('tool-compass-container');
+            checklist.replaceChildren();
+            window.AiLearningContent.toolChecklist.forEach((item, index) => {
+                const label = document.createElement('label');
+                label.className = 'flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 cursor-pointer';
+                const input = document.createElement('input');
+                input.type = 'checkbox';
+                input.className = 'mt-1 h-5 w-5 accent-blue-700';
+                input.id = `tool-check-${item.id}`;
+                const text = document.createElement('span');
+                text.className = 'text-slate-800';
+                text.textContent = `${index + 1}. ${item.question}`;
+                label.htmlFor = input.id;
+                label.append(input, text);
+                checklist.appendChild(label);
+            });
+
+            const examples = document.getElementById('tool-examples-container');
+            examples.replaceChildren();
+            window.AiLearningContent.toolExamples.forEach((tool) => {
+                const card = document.createElement('article');
+                card.className = 'rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col';
+                const title = document.createElement('h5');
+                title.className = 'font-bold text-slate-900 text-lg';
+                title.textContent = tool.name;
+                const type = document.createElement('p');
+                type.className = 'text-sm font-semibold text-softblue-700 mt-1';
+                type.textContent = tool.type;
+                const tasks = document.createElement('p');
+                tasks.className = 'text-sm text-slate-700 mt-3';
+                tasks.textContent = `Ví dụ việc phù hợp: ${tool.taskTypes.join(', ')}.`;
+                const note = document.createElement('p');
+                note.className = 'text-sm text-slate-600 mt-2';
+                note.textContent = tool.note;
+                const link = document.createElement('a');
+                link.className = 'mt-auto pt-4 font-bold text-softblue-700 underline';
+                link.href = tool.url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = `Nguồn chính thức · kiểm tra ${tool.reviewedAt}`;
+                card.append(title, type, tasks, note, link);
+                examples.appendChild(card);
+            });
         }
 
         function filterPrompts(category, clickedBtn) {
@@ -887,7 +1032,10 @@
         // Khởi tạo dữ liệu khi tải trang
         window.onload = function() {
             renderAiMechanics();
+            renderAiGroups();
             renderPrompts('all');
+            renderPracticeScenarios();
+            renderToolCompass();
             renderQuiz();
         };
     </script>

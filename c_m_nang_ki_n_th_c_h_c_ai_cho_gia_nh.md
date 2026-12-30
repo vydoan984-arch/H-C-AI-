@@ -44,18 +44,39 @@
 
 ---
 
-## CHƯƠNG 2: CÁC CÔNG CỤ AI PHỔ BIẾN & DỄ DÙNG NHẤT
+## CHƯƠNG 2: NHÓM AI VÀ VÍ DỤ CÔNG CỤ
 
-Hiện nay người dùng phổ thông chỉ cần biết 1–2 công cụ miễn phí sau là đủ dùng cho hầu hết nhu cầu:
+Không cần học tên mọi sản phẩm. Hãy bắt đầu bằng việc cần làm rồi chọn nhóm công cụ phù hợp. Một ứng dụng có thể kết hợp nhiều nhóm.
 
-1. **Google Gemini (`gemini.google.com` hoặc ứng dụng trên điện thoại)**
-   * *Điểm mạnh:* Tiếng Việt rất tự nhiên, kết nối trực tiếp với Google Tìm kiếm, YouTube và hỗ trợ nói chuyện bằng giọng nói, chụp ảnh hỏi trực tiếp rất tiện cho người lớn tuổi.
-2. **ChatGPT (`chatgpt.com` hoặc ứng dụng trên điện thoại)**
-   * *Điểm mạnh:* Hiểu ý sâu, soạn thảo văn bản/email rất khéo, giải thích bài tập từng bước rõ ràng.
-3. **Google Lens (Ống kính Google có sẵn trong app Google)**
-   * *Điểm mạnh:* Đưa camera lên chụp thực đơn nước ngoài, nhãn sản phẩm, cây cối là dịch và tìm thông tin ngay lập tức.
+| Nhóm | Có thể hỗ trợ | Điều cần kiểm tra |
+| :--- | :--- | :--- |
+| **Văn bản/ngôn ngữ** | Soạn thảo, tóm tắt, dịch, giải thích | Có thể bịa chi tiết hoặc bỏ sót ý; đối chiếu tài liệu gốc. |
+| **Hình ảnh** | Mô tả, tìm vật thể, tạo/chỉnh sửa hình | Có thể nhận nhầm hoặc đọc sai chữ nhỏ. |
+| **Âm thanh/giọng nói** | Chép lời, dịch lời nói, tạo giọng đọc | Tiếng ồn/giọng địa phương làm bản chép sai; giọng giả có thể bị lợi dụng. |
+| **Video** | Tóm tắt, tìm nội dung, tạo/chỉnh sửa video | Tóm tắt có thể bỏ bối cảnh; video không phải bằng chứng danh tính. |
+| **Tìm kiếm** | Tìm trang, gom nguồn và tóm tắt | Mở nguồn gốc; nguồn dẫn có thể cũ hoặc không chứng minh khẳng định. |
+| **Lập trình** | Giải thích mã, gợi ý sửa lỗi, viết bản nháp | Đọc hiểu và thử mã an toàn; mã sinh ra có thể lỗi hoặc thiếu an toàn. |
+| **Tự động hóa/agent** | Lập kế hoạch nhiều bước hoặc thao tác công cụ | Giới hạn quyền và xem lại trước khi xác nhận tác động thật. |
 
-> **Mẹo nhỏ cho người lớn tuổi:** Nếu ngại gõ chữ trên điện thoại nhỏ, hãy bấm vào **biểu tượng chiếc Micro (🎙️)** trong khung chat của Gemini hoặc ChatGPT rồi **nói bình thường như đang gọi điện thoại**. AI nghe tiếng Việt rất chuẩn.
+### Một vài công cụ làm ví dụ
+
+| Công cụ | Loại | Việc có thể thử | Nguồn |
+| :--- | :--- | :--- | :--- |
+| **ChatGPT** | Trợ lý AI/chatbot | Viết, học, lập kế hoạch; một số trải nghiệm có thể phân tích ảnh/tệp hoặc tìm kiếm. | [FAQ ChatGPT chính thức](https://help.openai.com/en/articles/12677804-what-is-chatgpt-faq) |
+| **Gemini** | Trợ lý AI/chatbot | Học, lập kế hoạch và viết; tính năng tùy khu vực, ngôn ngữ, thiết bị và gói. | [Ứng dụng Gemini](https://gemini.google.com/app) |
+| **Google Lens** | Tìm kiếm bằng hình ảnh | Tìm thông tin qua ảnh, xem ngữ cảnh hình ảnh hoặc tìm sản phẩm. | [Mẹo Google Lens](https://blog.google/products-and-platforms/products/search/google-lens-tips-2025/) |
+
+*Tình trạng công cụ được kiểm tra ngày 30-12-2026. Tính năng, giới hạn và giá có thể đổi; hãy mở nguồn chính thức trước khi quyết định dùng hoặc trả phí. Đây là ví dụ để nhận diện loại công cụ, không phải bảng xếp hạng.*
+
+### La bàn đánh giá công cụ mới
+
+1. Công cụ giúp hoàn thành **việc cụ thể nào**?
+2. Nó cần **dữ liệu gì**, và mình có quyền chia sẻ dữ liệu đó không?
+3. Mình sẽ **kiểm tra kết quả** bằng nguồn hoặc cách nào?
+4. **Giới hạn, điều kiện sử dụng và chi phí hiện tại** là gì?
+5. Có cách nào **đơn giản hơn hoặc đáng tin hơn** không?
+
+> **Mẹo cho người ngại gõ:** Nếu ứng dụng bạn dùng có nhập giọng nói, có thể nói yêu cầu thay vì gõ. Tính năng này tùy ứng dụng, thiết bị và cài đặt; hãy kiểm tra lại nội dung được nhận dạng trước khi gửi.
 
 ---
 
@@ -110,22 +131,19 @@ Yêu cầu rõ ràng thường giúp AI hiểu đúng việc bạn cần, nhưng
 3. **KHÔNG tin tuyệt đối vào lời khuyên y tế/thuốc men:** Mọi đơn thuốc, bài thuốc dân gian hay triệu chứng bệnh AI nói chỉ dùng để **tham khảo** — luôn hỏi bác sĩ thật trước khi áp dụng.
 4. **KHÔNG chia sẻ bí mật riêng tư:** Không nhập chuyện nội bộ gia đình nhạy cảm hoặc thông tin bảo mật công ty vào các công cụ AI miễn phí.
 
-### 5.2. Cách nhận biết & phòng tránh lừa đảo bằng Deepfake (Giả mặt/giọng nói)
-Kẻ gian hiện nay có thể lấy 1 tấm ảnh hoặc vài giây giọng nói trên Facebook/TikTok để dùng AI tạo ra video người thân gọi đến vay tiền gấp.
+### 5.2. Xác minh yêu cầu bất thường qua cuộc gọi/tin nhắn
+Ảnh và giọng nói giả có thể trông hoặc nghe rất thật. Dấu hiệu như hình mờ hay khẩu hình lạ không phải cách kiểm tra đáng tin cậy; đừng kết luận chỉ từ vẻ ngoài của cuộc gọi.
 
-* **Dấu hiệu nhận biết:**
-  * Cuộc gọi chập chờn, màn hình hơi mờ, ánh sáng không tự nhiên.
-  * Khẩu hình miệng hơi lệch so với tiếng nói, hoặc mắt ít chớp.
-  * Nội dung luôn **thúc giục chuyển tiền ngay lập tức**, tạo cảm giác hoảng loạn (tai nạn, cấp cứu, công an gọi...).
-* **Cách xử lý chuẩn trong gia đình:**
-  1. **Bình tĩnh cúp máy ngay.**
-  2. **Gọi lại bằng số điện thoại di động thông thường** (không gọi qua mạng/video) hoặc gọi cho một người thân khác đang ở cạnh người đó để kiểm chứng.
-  3. **Quy ước "Mật khẩu gia đình":** Cả nhà thống nhất một câu hỏi bí mật (ví dụ: tên con thú cưng đầu tiên, món ăn bố thích nhất) — nếu có chuyện gấp thật, hỏi đúng câu đó mới tin.
+* **Dừng lại nếu có yêu cầu bất thường:** chuyển tiền gấp, gửi mã xác thực/mật khẩu, giữ bí mật hoặc không được gọi cho người khác.
+* **Cách xử lý trong gia đình:**
+  1. Kết thúc cuộc gọi hoặc tạm dừng trả lời.
+  2. **Gọi lại số đã lưu từ trước** hoặc xác minh qua một người thân khác bằng kênh riêng.
+  3. Gia đình có thể thống nhất câu xác minh bí mật; không dùng câu trả lời cho câu hỏi bí mật ở nơi công khai.
 
 ### 5.3. Cách kiểm chứng tin giả do AI tạo ra
 Trước khi bấm "Chia sẻ" một tin giật gân hay một bài thuốc lạ lên nhóm gia đình/Facebook:
 * Tự hỏi: *Tin này có đến từ báo chí chính thống (VTV, VnExpress, Tuổi Trẻ...) không?*
-* Nhìn kỹ ảnh/video: *Ngón tay, chữ viết ở biển hiệu đằng sau có bị méo mó hay vô lý không?* (AI vẽ rất hay bị lỗi ở bàn tay và chữ viết nhỏ).
+* Đừng kết luận ảnh/video thật hay giả chỉ bằng lỗi nhìn thấy được. Hãy kiểm tra nguồn đăng đầu tiên, ngày đăng, ngữ cảnh và các nguồn độc lập; dấu hiệu hình ảnh đơn lẻ không đủ xác minh.
 
 ---
 

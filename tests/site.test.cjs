@@ -71,3 +71,77 @@ test("outdated absolute claims about prompt quality and personal data are remove
   assert.doesNotMatch(corpus, /chất lượng câu trả lời[^\n.]*80%/i);
   assert.doesNotMatch(corpus, /AI không biết thông tin cá nhân của bạn/i);
 });
+
+test("practice scenarios cover office, study, and business", () => {
+  assert.ok(content.practiceScenarios, "practice scenarios should exist");
+  assert.deepEqual(
+    [...new Set(content.practiceScenarios.map((scenario) => scenario.trackId))].sort(),
+    ["business", "office", "study"],
+  );
+  for (const scenario of content.practiceScenarios) {
+    assert.ok(scenario.initialPrompt, `${scenario.trackId} needs an initial prompt`);
+    assert.ok(scenario.examplePrompt, `${scenario.trackId} needs an improved prompt`);
+    assert.ok(scenario.checks?.length, `${scenario.trackId} needs a verification check`);
+  }
+});
+
+test("prompt filtering helper handles all and one category without mutating input", () => {
+  assert.equal(typeof content.filterPrompts, "function");
+  const prompts = [
+    { category: "office", title: "Email" },
+    { category: "study", title: "Practice" },
+  ];
+  const all = content.filterPrompts("all", prompts);
+  const office = content.filterPrompts("office", prompts);
+  assert.deepEqual(all, prompts);
+  assert.deepEqual(office, [prompts[0]]);
+  assert.equal(prompts.length, 2);
+});
+
+test("practice UI renders local text areas and native reveal controls", () => {
+  assert.match(html, /id="practice-container"/);
+  assert.match(html, /function renderPracticeScenarios\(/);
+  assert.match(html, /renderPracticeScenarios\(\);/);
+  assert.match(html, /<details/);
+  assert.match(html, /textarea/);
+});
+
+test("AI capability map covers the main task groups and gives a limitation", () => {
+  assert.ok(content.aiGroups, "AI capability groups should exist");
+  assert.deepEqual(Object.keys(content.aiGroups).sort(), ["audio", "automation", "coding", "image", "search", "text", "video"]);
+  for (const group of Object.values(content.aiGroups)) {
+    assert.ok(group.tasks?.length, "each group needs realistic tasks");
+    assert.ok(group.limitation, "each group needs a limitation or verification note");
+  }
+});
+
+test("tool evaluation compass covers purpose, data, checking, limits, and alternatives", () => {
+  assert.ok(content.toolChecklist, "tool checklist should exist");
+  assert.deepEqual(
+    content.toolChecklist.map((item) => item.id).sort(),
+    ["alternative", "data", "limits", "purpose", "verification"],
+  );
+});
+
+test("tool examples include source links and review dates", () => {
+  assert.ok(content.toolExamples?.length, "verified tool examples should exist");
+  for (const tool of content.toolExamples) {
+    assert.match(tool.url, /^https:\/\//);
+    assert.match(tool.reviewedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(tool.taskTypes.length > 0);
+  }
+});
+
+test("capability map and tool compass render in the learning site", () => {
+  assert.match(html, /id="ai-groups-container"/);
+  assert.match(html, /id="tool-compass-container"/);
+  assert.match(html, /function renderToolCompass\(/);
+  assert.match(html, /renderToolCompass\(\);/);
+  assert.match(html, /type = 'checkbox'/);
+});
+
+test("deepfake safety advice relies on independent verification, not visual tells", () => {
+  const corpus = `${html}\n${guide}`;
+  assert.doesNotMatch(corpus, /mắt ít chớp|miệng lệch tiếng|ngón tay[^\n.]*méo/i);
+  assert.match(corpus, /gọi lại[^\n.]*số|gọi lại[^\n.]*người thân/i);
+});
